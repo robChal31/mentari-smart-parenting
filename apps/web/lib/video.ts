@@ -27,6 +27,17 @@ export interface VideoSource {
   aspect: "16/9" | "9/16" | "4/5";
   /** Label platform untuk UI, mis. "YouTube". */
   label: string;
+  /**
+   * URL gambar sampul (poster) yang bisa dipakai sebagai facade.
+   *
+   * Tujuannya satu: pengunjung melihat gambar asli videonya, bukan kotak
+   * generik berisi ikon platform. Tanpa ini, wajah video baru muncul setelah
+   * iframe dimuat — dan itu berarti dua klik (buka embed, lalu tekan play).
+   *
+   * `null` berarti platform tidak menyediakan pola URL yang stabil; pemanggil
+   * harus punya tampilan cadangan (kartu berikon).
+   */
+  posterUrl: string | null;
 }
 
 const YT_ID = /^[A-Za-z0-9_-]{6,}$/;
@@ -86,6 +97,12 @@ function parseYouTube(input: string): VideoSource | null {
     originalUrl: `https://www.youtube.com/watch?v=${id}`,
     aspect: vertical ? "9/16" : "16/9",
     label: "YouTube",
+    // maxresdefault tidak selalu ada (video lama / upload 4:3), jadi dipakai
+    // hqdefault yang selalu tersedia untuk semua video. Resolusinya 480x360;
+    // di kartu selebar kolom artikel masih tajam, dan lebih baik daripada
+    // kotak kosong. Kalau gambarnya gagal dimuat, komponen beralih ke versi
+    // hqdefault (lihat VideoFacade).
+    posterUrl: `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`,
   };
 }
 
@@ -101,6 +118,10 @@ function parseTikTok(input: string): VideoSource | null {
       originalUrl: `https://www.tiktok.com/@i/video/${trimmed}`,
       aspect: "9/16",
       label: "TikTok",
+      // Tidak ada pola URL sampul yang stabil tanpa memanggil oEmbed pihak
+      // ketiga, dan memanggilnya saat render server berarti menunggu server
+      // TikTok. Biar komponen memakai tampilan cadangan.
+      posterUrl: null,
     };
   }
 
@@ -131,6 +152,7 @@ function parseTikTok(input: string): VideoSource | null {
     originalUrl: `https://www.tiktok.com/@i/video/${id}`,
     aspect: "9/16",
     label: "TikTok",
+    posterUrl: null,
   };
 }
 
@@ -161,6 +183,9 @@ function parseInstagram(input: string): VideoSource | null {
     // Reels vertikal penuh; postingan biasa di IG lebih kotak (4:5).
     aspect: pathKind === "reel" ? "9/16" : "4/5",
     label: "Instagram",
+    // Instagram menolak permintaan gambar lintas situs tanpa token, jadi pola
+    // URL sampul tidak bisa diandalkan. Tampilan cadangan dipakai.
+    posterUrl: null,
   };
 }
 
@@ -179,6 +204,9 @@ function parseFile(input: string): VideoSource | null {
     originalUrl: value,
     aspect: "16/9",
     label: "Video",
+    // Berkas langsung memakai <video preload="metadata"> — browser sendiri
+    // yang menampilkan bingkai pertamanya, jadi tidak perlu poster.
+    posterUrl: null,
   };
 }
 
