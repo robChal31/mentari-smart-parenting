@@ -200,6 +200,46 @@ h1, h2, h3, h4, h5, .font-heading {
 }
 .fade-up { animation: fadeUp 0.55s ease both; }
 
+/* ------------------------------------------------------------------
+   Masuknya gerbang khusus member.
+
+   Bedanya dengan .fade-up: jarak angkatnya lebih pendek (8px, bukan
+   14px) dan easing-nya cubic-bezier yang melambat di ujung. Kartu ini
+   muncul di tengah artikel yang sudah terbaca, jadi gerakan besar
+   terasa mengganggu — tujuannya "hadir", bukan "melompat masuk".
+
+   Kartu datang sedikit lebih lambat dari guratan buram di atasnya
+   (60ms) supaya keduanya tidak berkedip serentak.
+   ------------------------------------------------------------------ */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.anim-rise-in {
+  animation: riseIn 0.42s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: 60ms;
+}
+
+/* Guratan pengganti sisa teks: memudar masuk lebih dulu, lalu kartu. */
+.anim-fade-in {
+  animation: fadeInSoft 0.5s ease both;
+}
+@keyframes fadeInSoft {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Reduced motion: jangan hilangkan kartunya, hanya hilangkan gerakannya.
+   `both` membuat opacity akhir tetap 1 walau animasi dimatikan. */
+@media (prefers-reduced-motion: reduce) {
+  .anim-rise-in,
+  .anim-fade-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* ============================================================
    BENTUK ORGANIK (home)
    Referensi memakai tepi bergelombang dan foto ber-mask blob.

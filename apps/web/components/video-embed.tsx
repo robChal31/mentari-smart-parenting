@@ -84,7 +84,7 @@ export function VideoEmbed({
     slug: string;
     /** YouTube: benar-benar dibatasi durasinya (bisa pratinjau). */
     allowPreview: boolean;
-    labels: { title: string; body: string; cta: string };
+    labels: { title: string; body: string; cta: string; hint: string };
   };
 }) {
   const [active, setActive] = useState(false);
@@ -262,8 +262,8 @@ export function VideoEmbed({
           {gateLocked && gate ? (
             // Pengunjung perlu tahu bahwa yang diputar hanya cuplikan —
             // kalau tidak, video yang berhenti mendadak terasa rusak.
-            <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-1 text-[11px] sm:text-[10px] font-extrabold text-white">
-              <Lock size={10} aria-hidden /> cuplikan {gate.previewSeconds} dtk
+            <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2 py-1 text-[10px] font-extrabold text-white">
+              <Lock size={9} aria-hidden /> {gate.labels.hint}
             </span>
           ) : (
             <span className="text-[11px] sm:text-[10px] font-semibold text-white/55">{externalLabel}</span>
@@ -290,7 +290,7 @@ function LockedVideoCard({
   vertical,
   providerIcon,
 }: {
-  labels: { title: string; body: string; cta: string };
+  labels: { title: string; body: string; cta: string; hint: string };
   slug: string;
   title: string;
   aspect: string;
@@ -298,27 +298,31 @@ function LockedVideoCard({
   providerIcon: React.ReactNode;
 }) {
   return (
-    <figure className="mt-6">
+    <figure className="anim-rise-in mt-6">
       <div
         className={
           vertical
-            ? `relative mx-auto grid w-full max-w-[420px] place-items-center overflow-hidden rounded-3xl border border-sand bg-secondary-soft/40 ${aspect}`
-            : `relative grid w-full place-items-center overflow-hidden rounded-3xl border border-sand bg-secondary-soft/40 ${aspect}`
+            ? `relative mx-auto grid w-full max-w-[420px] place-items-center overflow-hidden rounded-2xl border border-sand bg-secondary-soft/40 sm:rounded-3xl ${aspect}`
+            : `relative grid w-full place-items-center overflow-hidden rounded-2xl border border-sand bg-secondary-soft/40 sm:rounded-3xl ${aspect}`
         }
       >
         <div aria-hidden className="absolute inset-0 bg-linear-to-br from-sand/50 to-cream/30" />
-        <div className="relative px-6 text-center">
-          <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-secondary text-cream">
+        <div className="relative px-4 text-center sm:px-6">
+          <span className="mx-auto grid h-10 w-10 place-items-center rounded-xl bg-secondary text-cream sm:h-12 sm:w-12 sm:rounded-2xl">
             {providerIcon}
           </span>
-          <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-secondary px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-cream">
+          <p className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-secondary px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-cream sm:mt-3">
             <Lock size={10} aria-hidden /> {labels.title}
           </p>
-          <p className="mt-2 text-sm font-semibold text-secondary">{title}</p>
-          <p className="mt-1 text-xs leading-5 text-ink/65">{labels.body}</p>
+          <p className="mt-1.5 line-clamp-1 text-[13px] font-semibold text-secondary sm:mt-2 sm:text-sm">
+            {title}
+          </p>
+          <p className="mx-auto mt-1 max-w-[30ch] text-[11.5px] leading-4.5 text-ink/65 sm:max-w-none sm:text-xs sm:leading-5">
+            {labels.body}
+          </p>
           <Link
             href={`/login?next=${encodeURIComponent(`/contents/${slug}`)}`}
-            className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-white transition hover:bg-primary-deep"
+            className="mt-2.5 inline-flex min-h-9 items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-[11.5px] font-bold text-white transition-all duration-200 hover:bg-primary-deep hover:shadow-[0_8px_20px_rgba(193,78,34,0.22)] active:scale-[0.98] sm:mt-3 sm:min-h-10 sm:text-xs"
           >
             {labels.cta}
           </Link>
