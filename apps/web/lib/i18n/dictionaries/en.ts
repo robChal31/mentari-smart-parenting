@@ -105,7 +105,7 @@ const en: Dictionary = {
     heroTitleA: "Your Companion",
     heroTitleB: "Through Every Stage",
     heroTitleC: " of Your Child's Growth",
-    heroSub: "Inspiration, insight and practical guidance to help you walk alongside your child as they learn dan grow.",
+    heroSub: "Inspiration, insight and practical guidance to help you walk alongside your child as they learn and grow.",
     heroNoteTitle: "Learn Together, Grow Together",
     ctaExplore: "Explore Content",
     ctaPath: "Start a Learning Path",
