@@ -196,6 +196,19 @@ const id = {
     playVideo: "Putar video",
     watchVideo: "Tonton video",
     watchOn: "Buka di {platform}",
+    paywall: {
+      kicker: "Konten untuk anggota",
+      title: "Lanjutkan membaca",
+      // {percent} diisi persen konten yang SUDAH terbaca; tanda % ada di template.
+      body: "Kamu sudah membaca {percent}% awal artikel ini. Daftar gratis untuk membuka seluruh isi, menyimpan artikel, dan mengikuti perkembangan anak.",
+      ctaRegister: "Daftar Gratis",
+      ctaLogin: "Sudah punya akun? Masuk",
+      note: "Gratis selamanya, tanpa kartu kredit.",
+      videoTitle: "Video terkunci",
+      videoBody: "Daftar gratis untuk menonton videonya sampai habis.",
+      videoCta: "Daftar untuk menonton",
+      lockedLabel: "Terkunci",
+    },
     notFound: "Konten tidak ditemukan",
   },
   products: {

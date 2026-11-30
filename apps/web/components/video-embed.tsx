@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Play, ExternalLink, MonitorPlay, Music2, Camera } from "lucide-react";
+import Link from "next/link";
+import { Play, ExternalLink, MonitorPlay, Music2, Camera, Lock } from "lucide-react";
 import type { VideoSource } from "@/lib/video";
 
 /**
@@ -53,32 +54,99 @@ const PROVIDER_STYLE: Record<
   },
 };
 
+/**
+ * `gate` mengunci video untuk pengunjung yang belum login. Bentuknya berbeda
+ * per platform, karena hanya YouTube yang bisa dibatasi durasinya:
+ *
+ *  - YouTube: pakai parameter `end` di embed, jadi video benar-benar berhenti
+ *    di detik yang ditentukan lalu menampilkan layar akhir YouTube.
+ *  - TikTok/Instagram: tidak ada API pembatas durasi untuk embed. Karena itu
+ *    yang dibatasi adalah AKSESNYA — pemutar tidak dirender sama sekali,
+ *    hanya kartu "daftar untuk menonton".
+ *  - Berkas langsung: elemen <video> dipasangi onTimeUpdate yang menjeda
+ *    pemutaran saat melewati batas, lalu menampilkan lapisan kunci.
+ */
 export function VideoEmbed({
   source,
   title,
   playLabel,
   externalLabel,
+  gate,
 }: {
   source: VideoSource;
   title: string;
   playLabel: string;
   externalLabel: string;
+  gate?: {
+    locked: boolean;
+    /** Detik pemutaran yang boleh ditonton sebelum dijeda. */
+    previewSeconds: number;
+    slug: string;
+    /** YouTube: benar-benar dibatasi durasinya (bisa pratinjau). */
+    allowPreview: boolean;
+    labels: { title: string; body: string; cta: string };
+  };
 }) {
   const [active, setActive] = useState(false);
+  const [blocked, setBlocked] = useState(false);
+  const gateLocked = Boolean(gate?.locked);
+
+  // ===== Kartu terkunci: tidak ada pemutar sama sekali =====
+  if (gateLocked && gate && !gate.allowPreview) {
+    return (
+      <LockedVideoCard
+        labels={gate.labels}
+        slug={gate.slug}
+        title={title}
+        aspect={ASPECT_CLASS[source.aspect]}
+        vertical={source.aspect !== "16/9"}
+        providerIcon={PROVIDER_STYLE[source.provider].icon}
+      />
+    );
+  }
+
+  // YouTube terkunci: embed dibatasi dengan parameter `end`.
+  const embedUrl =
+    gateLocked && gate
+      ? `${source.embedUrl}${source.embedUrl.includes("?") ? "&" : "?"}end=${gate.previewSeconds}`
+      : source.embedUrl;
 
   // Berkas video langsung: pakai <video> native, tanpa facade (ringan).
   if (source.provider === "file") {
     return (
-      <figure className="mt-6 overflow-hidden rounded-3xl border border-sand bg-black shadow-sm">
+      <figure className="relative mt-6 overflow-hidden rounded-3xl border border-sand bg-black shadow-sm">
         <video
           controls
           preload="metadata"
           playsInline
           className={`${ASPECT_CLASS[source.aspect]} w-full`}
           aria-label={title}
+          onTimeUpdate={(event) => {
+            if (!gateLocked || !gate) return;
+            const el = event.currentTarget;
+            if (el.currentTime >= gate.previewSeconds) {
+              el.pause();
+              el.currentTime = gate.previewSeconds;
+              setBlocked(true);
+            }
+          }}
         >
-          <source src={source.embedUrl} />
+          <source src={embedUrl} />
         </video>
+        {blocked && gate && (
+          <div className="absolute inset-0 grid place-items-center bg-secondary-deep/85 p-4 text-center backdrop-blur-sm">
+            <div>
+              <Lock size={22} className="mx-auto text-cream/80" aria-hidden />
+              <p className="mt-2 font-heading text-sm font-extrabold text-white">{gate.labels.title}</p>
+              <Link
+                href={`/register?next=${encodeURIComponent(`/contents/${gate.slug}`)}`}
+                className="mt-3 inline-flex min-h-10 items-center rounded-full bg-primary px-4 py-2 text-xs font-bold text-white transition hover:bg-primary-deep"
+              >
+                {gate.labels.cta}
+              </Link>
+            </div>
+          </div>
+        )}
       </figure>
     );
   }
@@ -99,7 +167,7 @@ export function VideoEmbed({
           }
         >
           <iframe
-            src={source.embedUrl}
+            src={embedUrl}
             title={`${source.label}: ${title}`}
             className={`${ASPECT_CLASS[source.aspect]} w-full`}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -155,9 +223,71 @@ export function VideoEmbed({
             <Play size={13} aria-hidden className="fill-current" />
             {playLabel}
           </span>
-          <span className="text-[11px] sm:text-[10px] font-semibold text-white/55">{externalLabel}</span>
+          {gateLocked && gate ? (
+            // Pengunjung perlu tahu bahwa yang diputar hanya cuplikan —
+            // kalau tidak, video yang berhenti mendadak terasa rusak.
+            <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-1 text-[11px] sm:text-[10px] font-extrabold text-white">
+              <Lock size={10} aria-hidden /> cuplikan {gate.previewSeconds} dtk
+            </span>
+          ) : (
+            <span className="text-[11px] sm:text-[10px] font-semibold text-white/55">{externalLabel}</span>
+          )}
         </span>
       </button>
+    </figure>
+  );
+}
+
+/**
+ * Kartu pengganti pemutar untuk platform yang tidak punya pembatas durasi
+ * (TikTok, Instagram, dan YouTube saat pratinjau tidak diizinkan).
+ *
+ * Sengaja TIDAK memuat iframe sama sekali: kalau pemutarnya dirender, isinya
+ * bisa ditonton penuh lewat tautan "buka di platform" atau dengan menyunting
+ * parameter URL. Yang ditampilkan hanya identitas platform + ajakan daftar.
+ */
+function LockedVideoCard({
+  labels,
+  slug,
+  title,
+  aspect,
+  vertical,
+  providerIcon,
+}: {
+  labels: { title: string; body: string; cta: string };
+  slug: string;
+  title: string;
+  aspect: string;
+  vertical: boolean;
+  providerIcon: React.ReactNode;
+}) {
+  return (
+    <figure className="mt-6">
+      <div
+        className={
+          vertical
+            ? `relative mx-auto grid w-full max-w-[420px] place-items-center overflow-hidden rounded-3xl border border-sand bg-secondary-soft/40 ${aspect}`
+            : `relative grid w-full place-items-center overflow-hidden rounded-3xl border border-sand bg-secondary-soft/40 ${aspect}`
+        }
+      >
+        <div aria-hidden className="absolute inset-0 bg-linear-to-br from-secondary-soft/60 to-cream/20" />
+        <div className="relative px-6 text-center">
+          <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-white/80 text-secondary shadow-sm">
+            {providerIcon}
+          </span>
+          <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/85 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-secondary backdrop-blur">
+            <Lock size={10} aria-hidden /> {labels.title}
+          </p>
+          <p className="mt-2 text-sm font-semibold text-secondary">{title}</p>
+          <p className="mt-1 text-xs leading-5 text-ink/60">{labels.body}</p>
+          <Link
+            href={`/register?next=${encodeURIComponent(`/contents/${slug}`)}`}
+            className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-white shadow-[0_8px_20px_rgba(193,78,34,0.25)] transition hover:bg-primary-deep"
+          >
+            {labels.cta}
+          </Link>
+        </div>
+      </div>
     </figure>
   );
 }

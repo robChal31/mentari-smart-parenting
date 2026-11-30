@@ -36,7 +36,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
 
   const refresh = useCallback(async () => {
-    if (!getToken()) {
+    const token = getToken();
+    // Pengguna yang login SEBELUM cookie sesi ada: localStorage punya token
+    // tapi cookie belum. Tulis ulang supaya render server ikut tahu, tanpa
+    // perlu login lagi.
+    if (token) setToken(token);
+    if (!token) {
       setUser(null);
       setIsLoading(false);
       return;

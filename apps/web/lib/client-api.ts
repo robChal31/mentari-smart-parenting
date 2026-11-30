@@ -1,4 +1,5 @@
 "use client";
+import { SESSION_COOKIE } from "./session-cookie";
 // Browser-side API client. Always same-origin relative URLs (proxied by Next rewrites).
 export interface ApiEnvelope<T> {
   success: true;
@@ -13,10 +14,23 @@ export function getToken(): string | null {
   return window.localStorage.getItem(TOKEN_KEY);
 }
 
+function writeSessionCookie(token: string | null) {
+  if (typeof document === "undefined") return;
+  if (token) {
+    // 30 hari, selaras dengan masa berlaku token.
+    const maxAge = 60 * 60 * 24 * 30;
+    document.cookie = `${SESSION_COOKIE}=${encodeURIComponent(token)}; path=/; max-age=${maxAge}; samesite=lax`;
+  } else {
+    document.cookie = `${SESSION_COOKIE}=; path=/; max-age=0; samesite=lax`;
+  }
+}
+
 export function setToken(token: string | null) {
   if (typeof window === "undefined") return;
   if (token) window.localStorage.setItem(TOKEN_KEY, token);
   else window.localStorage.removeItem(TOKEN_KEY);
+  // Salinan cookie untuk render server ikut diperbarui setiap token berubah.
+  writeSessionCookie(token);
 }
 
 export class ApiError extends Error {

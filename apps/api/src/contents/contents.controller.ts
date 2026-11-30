@@ -55,10 +55,15 @@ export class ContentsController {
     return ok(await this.contents.featured(Math.min(12, Number(limit) || 6)));
   }
 
+  /**
+   * Rute publik, tapi tetap membaca token bila ada: `JwtAuthGuard` sudah
+   * memasang `request.user` untuk rute @Public() yang membawa Bearer token.
+   * Tanpa token, body dipotong (lihat ContentsService.findBySlug).
+   */
   @Public()
   @Get(':slug')
-  async findBySlug(@Param('slug') slug: string) {
-    const content = await this.contents.findBySlug(slug);
+  async findBySlug(@Param('slug') slug: string, @CurrentUser() user?: AuthUser) {
+    const content = await this.contents.findBySlug(slug, Boolean(user));
     if (!content) throw new NotFoundException({ code: 'NOT_FOUND', message: 'Konten tidak ditemukan.' });
     return ok(content);
   }

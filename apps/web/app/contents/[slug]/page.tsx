@@ -15,6 +15,9 @@ import { ContentCard } from "@/components/content-card";
 import { RecommendationsPanel } from "@/components/recommendations-panel";
 import { BookmarkButton } from "@/components/bookmark-button";
 import { TrackView } from "@/components/track-view";
+import { ContentPaywall } from "@/components/content-paywall";
+import { readSessionToken } from "@/lib/session";
+import { VIDEO_PREVIEW_SECONDS } from "@mentari/shared";
 
 export const dynamic = "force-dynamic";
 
@@ -45,14 +48,37 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function ContentDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const { locale, dict } = await getDictionary();
-  const content = await api.contentBySlug(slug);
-  if (!content) notFound();
 
   // Recommended products appear in a single place (the sidebar, right rail) —
   // inline/bottom placements were removed to declutter the article.
+  //
+  // Isi artikel dipotong oleh API, bukan di sini. Pemotongan di server-render
+  // web pernah dicoba dan salah: sisa isi harus ikut dikirim ke komponen klien
+  // supaya anggota bisa menyambungnya, artinya pengunjung tetap menerima
+  // artikel penuh di HTML. Sekarang API yang memutuskan — tanpa token, sisa
+  // isi tidak pernah meninggalkan server.
+  const token = await readSessionToken();
+  const content = await api.contentBySlug(slug, token);
+  if (!content) notFound();
+  const gatedLocked = content.bodyTruncated === true;
+  const visiblePercent = content.bodyVisiblePercent ?? 100;
   const sidebarProducts = content.recommendedProducts.slice(0, 3);
   const duration = formatDuration(content.videoDuration, dict.time);
   const videoSource = parseVideoUrl(content.videoUrl);
+
+  // Video ikut dikunci. YouTube masih bisa dipratinjau beberapa detik;
+  // TikTok/Instagram tidak punya pembatas durasi di embed-nya.
+  const videoGate = {
+    locked: gatedLocked,
+    previewSeconds: VIDEO_PREVIEW_SECONDS,
+    slug: content.slug,
+    allowPreview: videoSource?.provider === "youtube",
+    labels: {
+      title: dict.contentDetail.paywall.videoTitle,
+      body: dict.contentDetail.paywall.videoBody,
+      cta: dict.contentDetail.paywall.videoCta,
+    },
+  };
 
   // VideoObject hanya tepat untuk video yang benar-benar bisa diputar langsung
   // dari halaman ini. TikTok & Instagram adalah embed pihak ketiga, bukan media
@@ -163,6 +189,7 @@ export default async function ContentDetailPage({ params }: PageProps) {
                   title={content.title}
                   playLabel={dict.contentDetail.playVideo}
                   externalLabel={dict.contentDetail.watchOn.replace("{platform}", videoSource.label)}
+                  gate={videoGate}
                 />
               );
             }
@@ -178,11 +205,15 @@ export default async function ContentDetailPage({ params }: PageProps) {
             );
           })()}
 
-          {/* Body */}
+          {/* Body. `gated.visible` sudah dipotong di server: sisa artikel
+              tidak ada di HTML yang dikirim ke browser. */}
           {content.body && (
             <div className="prose-mentari mt-4 max-w-none">
-              {renderContentBody(content.body)}
+              {renderContentBody(content.body ?? null)}
             </div>
+          )}
+          {gatedLocked && (
+            <ContentPaywall slug={content.slug} percent={visiblePercent} labels={dict.contentDetail.paywall} />
           )}
 
           {/* Tags */}
