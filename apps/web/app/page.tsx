@@ -148,7 +148,7 @@ export default async function HomePage() {
               lebih awal — CTA terlihat tanpa perlu menggulir. */}
           <div className="relative h-56 w-full sm:h-72 lg:absolute lg:inset-0 lg:h-full">
             <Image
-              src="/images/hero-banner1.jpg"
+              src="/images/hero-banner.webp"
               alt={dict.home.heroAlt}
               fill
               priority

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import {
-  BadgeCheck, CalendarDays, ChevronRight, Clock, Crown, Eye, Play, Tag,
+  BadgeCheck, CalendarDays, ChevronRight, Clock, Eye, Lock, Play, Tag,
 } from "lucide-react";
 import { api } from "@/lib/api";
 import { renderContentBody } from "@/lib/content-body";
@@ -75,6 +75,10 @@ export default async function ContentDetailPage({ params }: PageProps) {
       title: dict.contentDetail.paywall.videoTitle,
       body: dict.contentDetail.paywall.videoBody,
       cta: dict.contentDetail.paywall.videoCta,
+      // Badge di facade: "Cuplikan 10 detik". Angkanya diambil dari
+      // VIDEO_PREVIEW_SECONDS lewat format, jadi tidak perlu disunting
+      // kalau batasnya berubah.
+      hint: format(dict.contentDetail.paywall.videoHint, { seconds: VIDEO_PREVIEW_SECONDS }),
     },
   };
 
@@ -148,12 +152,13 @@ export default async function ContentDetailPage({ params }: PageProps) {
                 {group.name}
               </Link>
             ))}
-            {/* Penanda premium di deret badge, bukan melayang di atas judul:
-                pengunjung tahu sejak awal ini konten berbayar-gratis-akun,
-                sebelum membaca dan kecewa di tengah. */}
+            {/* Penanda khusus member di deret badge, bukan melayang di atas
+                judul: pengunjung tahu sejak awal, sebelum membaca dan kecewa
+                di tengah. Ikon gembok, bukan mahkota — mahkota terbaca
+                "produk berbayar", padahal yang diminta hanya akun gratis. */}
             {content.isPremium && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-3 py-1 text-[11px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-cream">
-                <Crown size={11} aria-hidden /> {dict.contentDetail.paywall.lockedLabel}
+              <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-cream sm:px-3 sm:text-[11px]">
+                <Lock size={10} aria-hidden /> {dict.contentDetail.paywall.lockedLabel}
               </span>
             )}
           </div>
@@ -220,7 +225,7 @@ export default async function ContentDetailPage({ params }: PageProps) {
           {/* Body. Untuk konten premium tanpa login, `content.body` null —
               isinya memang tidak pernah dikirim API, bukan disembunyikan CSS. */}
           {content.body && (
-            <div className="prose-mentari mt-4 max-w-none">
+            <div className="prose-mentari anim-fade-in mt-4 max-w-none">
               {renderContentBody(content.body)}
             </div>
           )}
@@ -246,11 +251,14 @@ export default async function ContentDetailPage({ params }: PageProps) {
 
           {/* Author box */}
           {content.authorName && (
-            <div className="mt-8 flex items-start gap-4 rounded-3xl border border-sand bg-secondary-soft p-5">
+            <div className="mt-8 flex items-start gap-4 rounded-3xl border border-sand bg-secondary-soft/30 p-5">
               <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-secondary text-lg font-extrabold text-white">
                 {content.authorName.split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase()}
               </span>
               <div>
+                <p className="inline-flex items-center gap-1.5 text-[11px] sm:text-[10px] font-extrabold uppercase tracking-[0.16em] text-accent-deep">
+                  <BadgeCheck size={12} aria-hidden /> {dict.contentDetail.verifiedAuthor}
+                </p>
                 <p className="mt-1 font-heading text-base font-bold text-secondary">{content.authorName}</p>
                 <p className="text-xs text-muted">{content.authorTitle}</p>
                 <p className="mt-2 text-xs leading-5 text-muted">
