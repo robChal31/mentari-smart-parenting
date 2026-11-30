@@ -42,7 +42,7 @@ const id = {
   },
   footer: {
     newsletterTitle: "Kabar Mentari — setiap Jumat, 5 menit",
-    newsletterSub: "Rangkuman tips parenting tervalidasi ahli, langsung ke inbox Anda. Gratis, tanpa spam.",
+    newsletterSub: "Rangkuman tips parenting yang praktis, langsung ke inbox Anda. Gratis, tanpa spam.",
     newsletterCta: "Langganan",
     newsletterThanks: "Terima kasih! Tips minggu ini akan tiba di inbox Anda.",
     emailLabel: "Email Anda",
@@ -98,7 +98,7 @@ const id = {
     sidebarAria: "Rekomendasi produk Mentari",
   },
   home: {
-    heroBadge: "Tervalidasi psikolog & dokter anak",
+    heroBadge: "Ditulis dengan rujukan yang jelas",
     heroBadge2: "Ruang Orang Tua Mentari",
     heroTitleA: "Teman Perjalanan",
     heroTitleB: "Orang Tua",
@@ -107,10 +107,10 @@ const id = {
     heroNoteTitle: "Belajar Bersama, Tumbuh Bersama",
     ctaExplore: "Jelajah Konten",
     ctaPath: "Mulai Learning Path",
-    statContents: "Konten Ahli",
+    statContents: "Artikel & Video",
     statMilestones: "Milestone Terpantau",
     statFree: "Gratis Diakses",
-    statSrContents: "Konten ahli",
+    statSrContents: "Artikel & video",
     statSrMilestones: "Milestone terpantau",
     statSrFree: "Gratis",
     ageRailLabel: "Pilih Fase Usia Si Kecil:",
@@ -176,7 +176,7 @@ const id = {
     paginationAria: "Paginasi",
     prev: "Sebelumnya",
     metaTitle: "Jelajah Konten Parenting",
-    metaDescription: "Artikel, video, infografis dan tips parenting berbasis bukti — filter berdasarkan usia anak, kategori, dan tipe konten.",
+    metaDescription: "Artikel, video, infografis dan tips parenting praktis — filter berdasarkan usia anak, kategori, dan tipe konten.",
     next: "Berikutnya",
     pageOf: "Halaman {page} dari {pages}",
   },
@@ -190,7 +190,7 @@ const id = {
     verifiedAuthor: "Penulis Terverifikasi",
     authorBoxText: "Artikel ini merupakan bagian dari Mentari Smart Parent, yang menghadirkan informasi, wawasan, dan inspirasi seputar parenting serta pendidikan anak.",
     aboutTitle: "Tentang Mentari Smart Parent",
-    aboutText: "Platform parenting untuk keluarga Indonesia — konten berbasis bukti, rekomendasi produk Mentari Group, dan komunitas orang tua yang hangat.",
+    aboutText: "Platform parenting untuk keluarga Indonesia — artikel dan video yang bisa diperiksa sumbernya, rekomendasi produk Mentari Group, dan komunitas orang tua yang hangat.",
     knowMore: "Kenali kami lebih dekat →",
     readAlso: "Baca juga",
     playVideo: "Putar video",
@@ -216,7 +216,7 @@ const id = {
   products: {
     kicker: "Mentari Group",
     catalogTitle: "Rekomendasi dari Mentari",
-    catalogSub: "Buku original Mentari, pembelajaran digital, asesmen bahasa Inggris, dan program Teacher Academy — setiap produk lolos kurasi tim ahli kami dan terintegrasi dengan konten di Mentari Smart Parent.",
+    catalogSub: "Buku original Mentari, pembelajaran digital, asesmen bahasa Inggris, dan program Teacher Academy — setiap produk diperiksa tim editorial kami dan terintegrasi dengan konten di Mentari Smart Parent.",
     officialNote: "Dibeli langsung di toko resmi Mentari Group",
     emptyNote: "Katalog sedang diperbarui. Kembali lagi sebentar lagi ya!",
     detailNotFound: "Produk tidak ditemukan",
@@ -277,7 +277,7 @@ const id = {
     passwordMinError: "Password minimal 8 karakter.",
     registerSideTitleA: "Bergabung dengan",
     registerSideTitleB: "Orang Tua Indonesia Lainnya",
-    registerSideSub: "Gratis selamanya. Dapatkan konten ahli, lacak tumbuh kembang anak, dan kumpulkan badge setiap minggu.",
+    registerSideSub: "Gratis selamanya. Baca artikel praktis, lacak tumbuh kembang anak, dan kumpulkan badge setiap minggu.",
     registerSidePoints: [
       "Profil anak tak terbatas untuk setiap balita Anda",
       "Rekomendasi konten & produk yang personal",
@@ -632,16 +632,20 @@ const id = {
     aboutWord3: "bisa dipercaya",
     andWord: "dan",
     pillars: [
-      { title: "Berbasis Bukti", desc: "Setiap artikel ditulis atau ditinjau psikolog, dokter anak, dan pendidik berlisensi." },
+      { title: "Berbasis Rujukan", desc: "Setiap artikel kami tulis dari sumber yang bisa diperiksa, dengan tautan rujukan di bagian bawah." },
       { title: "Bebas Bias", desc: "Rekomendasi produk selalu transparan dan diberi label — Anda yang memutuskan." },
       { title: "Untuk Semua", desc: "100% gratis. Tidak ada paywall untuk konten inti tumbuh kembang anak." },
     ],
-    expertsTitle: "Tim Ahli Kami",
+    expertsTitle: "Di Balik Layar",
+    // Bagian ini dulu berisi empat nama ahli beserta gelar (M.Psi., Sp.A, S.Pd.)
+    // dan klaim "ditinjau psikolog". Nama dan gelar itu tidak berasal dari orang
+    // sungguhan yang pernah meninjau konten, jadi dihapus. Yang tersisa adalah
+    // siapa sebenarnya yang mengerjakan situs ini.
     experts: [
-      ["Mira Adityasari, M.Psi.", "Psikolog Anak & Keluarga", "10 tahun menangani tantrum, sibling rivalry, dan stimulasi dini."],
-      ["dr. Sari Wulandari, Sp.A", "Dokter Spesialis Anak", "Fokus pada nutrisi, imunisasi, dan tumbuh kembang 0–6 tahun."],
-      ["Dimas Prakoso", "Neurosains & Edukasi", "Active recall, spaced repetition, dan desain kurikulum anak."],
-      ["Ratna Ningrum, S.Pd.", "Pendidik Anak Usia Dini", "Metode bermain sambil belajar dan kesiapan sekolah."],
+      ["Tim Editorial Mentari", "Penulis & Penyunting", "Menulis, menyunting, dan menautkan sumber untuk setiap artikel."],
+      ["Tim Kurikulum", "Pendidikan & Aktivitas", "Menyusun lembar aktivitas dan jalur belajar sesuai tahap usia anak."],
+      ["Tim Produk", "Kurasi Rekomendasi", "Memeriksa produk yang direkomendasikan dan menandai mana yang milik Mentari Group."],
+      ["Tim Dukungan Orang Tua", "Komunitas & Layanan", "Menjawab pertanyaan pembaca dan mengelola ruang diskusi orang tua."],
     ],
     groupTitle: "Bagian dari Mentari Group",
     groupText: "Mentari Smart Parent terhubung dengan ekosistem Mentari Group: buku pendidikan nasional & internasional, buku cerita anak, pembelajaran digital, English Master Assessment, dan Teacher Academy. Kami merekomendasikan produk kami sendiri dengan jujur — dan selalu memberi labelnya.",
@@ -667,7 +671,7 @@ const id = {
   },
   seo: {
     titleDefault: "Mentari Smart Parent — Sahabat Tumbuh Kembang Anak Indonesia",
-    description: "Tips parenting berbasis bukti dari psikolog dan dokter anak: MPASI, stimulasi, tantrum, sleep training, persiapan sekolah — lengkap dengan rekomendasi produk Mentari Group.",
+    description: "Tips parenting praktis: MPASI, stimulasi, tantrum, sleep training, persiapan sekolah — lengkap dengan rekomendasi produk Mentari Group.",
     keywords: [
       "parenting", "pola asuh", "tumbuh kembang anak", "MPASI", "tantrum",
       "persiapan sekolah", "Mentari Smart Parent", "tips parenting Indonesia",
@@ -689,7 +693,7 @@ const id = {
     communityLink: "Komunitas",
     items: [
       { q: "Apakah Mentari Smart Parent gratis?", a: "Ya. Seluruh konten artikel, video, learning path, tracker milestone, dan komunitas gratis selamanya. Beberapa produk Mentari Group yang direkomendasikan berbayar — namun rekomendasinya selalu berlabel dan tidak memengaruhi konten editorial." },
-      { q: "Siapa yang menulis konten di sini?", a: "Tim editorial Mentari yang beranggotakan psikolog (M.Psi.), dokter spesialis anak (Sp.A), pendidik, dan spesialis neurosains. Setiap konten ditinjau sebelum terbit dan diperbarui berkala." },
+      { q: "Siapa yang menulis konten di sini?", a: "Tim editorial Mentari. Kami menulis dengan gaya yang membumi, menyebutkan sumber di setiap artikel, dan memperbarui tulisan bila ada informasi baru." },
       { q: "Bagaimana cara memakai tracker milestone?", a: "Buat profil anak di halaman Profil (nama + tanggal lahir), lalu buka halaman Perkembangan. Milestone akan otomatis disesuaikan dengan usia anak. Centang setiap milestone yang sudah tercapai — progres tersimpan otomatis." },
       { q: "Apa itu Learning Path?", a: "Rangkaian konten urut sesuai tema besar — misalnya MPASI 6 Bulan Pertama atau Persiapan Anak Masuk SD. Selesaikan modul-modulnya satu per satu dan tandai progresnya." },
       { q: "Bagaimana cara kerja streak dan poin?", a: "Setiap login harian menambah streak kamu dan memberi 5 poin. Streak 7 dan 30 hari memberi badge khusus. Membaca konten, menyimpan bookmark, dan berdiskusi di komunitas juga memberi poin." },
@@ -717,7 +721,7 @@ const id = {
     version: "Versi 1.1 · berlaku 1 November 2026",
     sections: [
       { heading: "Penerimaan Syarat", body: "Dengan membuat akun atau menggunakan Mentari Smart Parent, Anda menyetujui syarat ini dan Kebijakan Privasi kami. Jika tidak setuju, mohon tidak menggunakan layanan." },
-      { heading: "Layanan & Akurasi Konten", body: "Konten kami disusun oleh tenaga ahli berlisensi dan diperbarui berkala, namun bersifat edukatif — bukan pengganti diagnosis, konsultasi, atau resep dokter. Untuk kondisi medis, selalu konsultasikan dengan dokter anak Anda." },
+      { heading: "Layanan & Akurasi Konten", body: "Konten kami bersifat edukatif dan bukan pengganti diagnosis, konsultasi, atau resep dokter. Untuk kondisi medis, selalu konsultasikan dengan dokter anak Anda." },
       { heading: "Akun Anda", body: "Anda bertanggung jawab menjaga kerahasiaan password. Satu akun untuk satu keluarga. Penyalahgunaan (spam, ujaran kebencian, konten tidak pantas di komunitas) dapat berujung suspensi." },
       { heading: "Komunitas", body: "Berlaku etika: saling menghormati, tanpa body-shaming, tanpa klaim medis ekstrem. Moderator berhak menghapus konten dan memblokir akun yang melanggar." },
       { heading: "Produk & Afiliasi", body: "Rekomendasi produk Mentari Group bersifat editorial dan diberi label. Pembelian dilakukan di properti Mentari Group; transaksi tunduk pada syarat Mentari Group. Kami dapat menerima komisi affiliate tanpa mengubah harga Anda." },

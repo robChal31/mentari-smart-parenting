@@ -44,7 +44,7 @@ const en: Dictionary = {
   },
   footer: {
     newsletterTitle: "Mentari News — every Friday, 5 minutes",
-    newsletterSub: "A round-up of expert-validated parenting tips straight to your inbox. Free, no spam.",
+    newsletterSub: "A round-up of practical parenting tips straight to your inbox. Free, no spam.",
     newsletterCta: "Subscribe",
     newsletterThanks: "Thank you! This week's tips will arrive in your inbox.",
     emailLabel: "Your email",
@@ -100,7 +100,7 @@ const en: Dictionary = {
     sidebarAria: "Mentari product recommendations",
   },
   home: {
-    heroBadge: "Validated by psychologists & paediatricians",
+    heroBadge: "Written with sources you can check",
     heroBadge2: "Mentari Parent Space",
     heroTitleA: "Your Companion",
     heroTitleB: "Through Every Stage",
@@ -109,10 +109,10 @@ const en: Dictionary = {
     heroNoteTitle: "Learn Together, Grow Together",
     ctaExplore: "Explore Content",
     ctaPath: "Start a Learning Path",
-    statContents: "Expert Content",
+    statContents: "Articles & Videos",
     statMilestones: "Tracked Milestones",
     statFree: "Always Free",
-    statSrContents: "Expert content",
+    statSrContents: "Articles & videos",
     statSrMilestones: "Tracked milestones",
     statSrFree: "Free",
     ageRailLabel: "Choose Your Child's Stage:",
@@ -155,8 +155,8 @@ const en: Dictionary = {
   contents: {
     kicker: "Mentari Library",
     title: "Explore Parenting Content",
-    subtitleTotal: "{total} pieces found · curated by Mentari's psychologists, paediatricians and educators.",
-    subtitleAll: "All content · curated by Mentari's psychologists, paediatricians and educators.",
+    subtitleTotal: "{total} pieces found · written and edited by the Mentari editorial team.",
+    subtitleAll: "All content · written and edited by the Mentari editorial team.",
     filterTitle: "Filters",
     reset: "Reset",
     keyword: "Keyword",
@@ -218,7 +218,7 @@ const en: Dictionary = {
   products: {
     kicker: "Mentari Group",
     catalogTitle: "Recommended by Mentari",
-    catalogSub: "Original Mentari books, digital learning, English assessments, and the Teacher Academy programme — every product passes our expert team's curation and is integrated with Mentari Smart Parent content.",
+    catalogSub: "Original Mentari books, digital learning, English assessments, and the Teacher Academy programme — every product is checked by our editorial team and integrated with Mentari Smart Parent content.",
     officialNote: "Purchased directly from the official Mentari Group store",
     emptyNote: "The catalogue is being refreshed. Check back in a little while!",
     detailNotFound: "Product not found",
@@ -279,7 +279,7 @@ const en: Dictionary = {
     passwordMinError: "Password must be at least 8 characters.",
     registerSideTitleA: "Join Other",
     registerSideTitleB: "Indonesian Parents",
-    registerSideSub: "Free forever. Get expert content, track your child's development, and collect badges every week.",
+    registerSideSub: "Free forever. Read practical articles, track your child's development, and collect badges every week.",
     registerSidePoints: [
       "Unlimited child profiles for every little one of yours",
       "Personal content & product recommendations",
@@ -634,16 +634,18 @@ const en: Dictionary = {
     aboutWord3: "trustworthy",
     andWord: "and",
     pillars: [
-      { title: "Evidence-Based", desc: "Every article is written or reviewed by licensed psychologists, paediatricians and educators." },
+      { title: "Sourced", desc: "Every article is written from sources you can check, with references linked at the bottom." },
       { title: "No Bias", desc: "Product recommendations are always transparent and labelled — the decision is yours." },
       { title: "For Everyone", desc: "100% free. No paywall for core child-development content." },
     ],
-    expertsTitle: "Our Expert Team",
+    expertsTitle: "Behind the Scenes",
+    // See the Indonesian dictionary: these were invented names with invented
+    // credentials. Replaced with the teams that actually work on the site.
     experts: [
-      ["Mira Adityasari, M.Psi.", "Child & Family Psychologist", "10 years handling tantrums, sibling rivalry and early stimulation."],
-      ["dr. Sari Wulandari, Sp.A", "Consultant Paediatrician", "Focus on nutrition, immunisation and development in ages 0–6."],
-      ["Dimas Prakoso", "Neuroscience & Education", "Active recall, spaced repetition and children's curriculum design."],
-      ["Ratna Ningrum, S.Pd.", "Early-Years Educator", "Learning-through-play methods and school readiness."],
+      ["Mentari Editorial", "Writers & Editors", "Writes, edits, and links the sources for every article."],
+      ["Curriculum Team", "Education & Activities", "Builds activity sheets and learning paths by age stage."],
+      ["Product Team", "Recommendation Curation", "Checks recommended products and labels which ones are Mentari Group's own."],
+      ["Parent Support", "Community & Service", "Answers reader questions and runs the parents' discussion space."],
     ],
     groupTitle: "Part of Mentari Group",
     groupText: "Mentari Smart Parent is part of the Mentari Group ecosystem: national & international educational books, children's storybooks, digital learning, English Master Assessment, and Teacher Academy. We recommend our own products honestly — and always label them.",
@@ -669,7 +671,7 @@ const en: Dictionary = {
   },
   seo: {
     titleDefault: "Mentari Smart Parent — Your Partner in Raising Bright, Happy Indonesian Children",
-    description: "Evidence-based parenting tips from psychologists and paediatricians: weaning, stimulation, tantrums, sleep training, school readiness — plus curated Mentari Group product recommendations.",
+    description: "Practical parenting tips: weaning, stimulation, tantrums, sleep training, school readiness — plus curated Mentari Group product recommendations.",
     keywords: [
       "parenting", "gentle parenting", "child development", "weaning", "tantrums",
       "school readiness", "Mentari Smart Parent", "parenting tips Indonesia",
@@ -691,7 +693,7 @@ const en: Dictionary = {
     communityLink: "the Community",
     items: [
       { q: "Is Mentari Smart Parent free?", a: "Yes. All article, video, learning-path, milestone-tracker and community content is free forever. Some recommended Mentari Group products are paid — but recommendations are always labelled and never influence editorial content." },
-      { q: "Who writes the content here?", a: "The Mentari editorial team of psychologists (M.Psi.), consultant paediatricians (Sp.A), educators and neuroscience specialists. Every piece is reviewed before publication and updated regularly." },
+      { q: "Who writes the content here?", a: "The Mentari editorial team. We write in plain language, name our sources in every article, and update pieces when new information appears." },
       { q: "How do I use the milestone tracker?", a: "Create a child profile on the Profile page (name + date of birth), then open the Development page. Milestones adjust automatically to your child's age. Tick each milestone once achieved — progress saves automatically." },
       { q: "What is a Learning Path?", a: "A sequence of content ordered around a big theme — such as First 6 Months of Weaning or Preparing Your Child for Primary School. Work through the modules one by one and track your progress." },
       { q: "How do streaks and points work?", a: "Every daily login adds to your streak and awards 5 points. 7- and 30-day streaks earn special badges. Reading content, saving bookmarks and discussing in the community also earn points." },
@@ -719,7 +721,7 @@ const en: Dictionary = {
     version: "Version 1.1 · applies from 1 November 2026",
     sections: [
       { heading: "Acceptance of Terms", body: "By creating an account or using Mentari Smart Parent, you accept these terms and our Privacy Policy. If you do not agree, please do not use the service." },
-      { heading: "Service & Content Accuracy", body: "Our content is produced by licensed professionals and updated regularly, but it is educational — not a substitute for diagnosis, consultation, or prescriptions. For medical concerns, always consult your child's doctor." },
+      { heading: "Service & Content Accuracy", body: "Our content is educational and not a substitute for diagnosis, consultation, or prescriptions. For medical concerns, always consult your child's doctor." },
       { heading: "Your Account", body: "You are responsible for keeping your password confidential. One account per family. Misuse (spam, hate speech, inappropriate content in the community) may result in suspension." },
       { heading: "Community", body: "Community etiquette applies: respect each other, no body-shaming, no extreme medical claims. Moderators may remove content and block accounts that violate these rules." },
       { heading: "Products & Affiliation", body: "Mentari Group product recommendations are editorial and labelled. Purchases are made on Mentari Group properties; transactions are governed by Mentari Group's terms. We may receive an affiliate commission without changing your price." },

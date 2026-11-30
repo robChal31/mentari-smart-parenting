@@ -27,31 +27,17 @@ const ASPECT_CLASS: Record<VideoSource["aspect"], string> = {
   "4/5": "aspect-[4/5]",
 };
 
-const PROVIDER_STYLE: Record<
-  VideoSource["provider"],
-  { icon: React.ReactNode; tint: string; ring: string }
-> = {
+// Ikon provider hanya dipakai di kartu terkunci (pengganti iframe yang
+// dibuang setelah cuplikan habis). Facade-nya sendiri selalu memakai tombol
+// play, bukan ikon generik.
+const PROVIDER_STYLE: Record<VideoSource["provider"], { icon: React.ReactNode }> = {
   youtube: {
-    // lucide v1.70 menghapus ikon brand, jadi dipakai ikon generik + warna platform.
+    // lucide v1.70 menghapus ikon brand, jadi dipakai ikon generik.
     icon: <MonitorPlay size={26} strokeWidth={1.8} aria-hidden />,
-    tint: "bg-[#FF0000]",
-    ring: "ring-[#FF0000]/25",
   },
-  tiktok: {
-    icon: <Music2 size={26} strokeWidth={1.8} aria-hidden />,
-    tint: "bg-[#010101]",
-    ring: "ring-black/25",
-  },
-  instagram: {
-    icon: <Camera size={26} strokeWidth={1.8} aria-hidden />,
-    tint: "bg-linear-to-br from-[#F58529] via-[#DD2A7B] to-[#8134AF]",
-    ring: "ring-[#DD2A7B]/25",
-  },
-  file: {
-    icon: <Play size={26} strokeWidth={1.8} aria-hidden />,
-    tint: "bg-primary",
-    ring: "ring-primary/25",
-  },
+  tiktok: { icon: <Music2 size={26} strokeWidth={1.8} aria-hidden /> },
+  instagram: { icon: <Camera size={26} strokeWidth={1.8} aria-hidden /> },
+  file: { icon: <Play size={26} strokeWidth={1.8} aria-hidden /> },
 };
 
 /**
@@ -93,6 +79,11 @@ export function VideoEmbed({
   // `end` saja tidak cukup — pengunjung bisa menekan putar ulang atau menggeser
   // progres, dan embed akan memutar terus.
   const [previewEnded, setPreviewEnded] = useState(false);
+  // Sampul YouTube: `maxresdefault.jpg` tidak ada untuk semua video (video
+  // lama, upload 4:3, atau yang diproses ulang). Kalau gagal, turun ke
+  // `hqdefault.jpg` yang selalu tersedia; kalau itu pun gagal, kembali ke
+  // kartu berikon. Jangan sampai yang tampil kotak rusak.
+  const [posterTier, setPosterTier] = useState<0 | 1 | 2>(0);
   const gateLocked = Boolean(gate?.locked);
 
   // ===== Kartu terkunci: tidak ada pemutar sama sekali =====
@@ -109,11 +100,37 @@ export function VideoEmbed({
     );
   }
 
-  // YouTube terkunci: embed dibatasi dengan parameter `end`.
-  const embedUrl =
-    gateLocked && gate
-      ? `${source.embedUrl}${source.embedUrl.includes("?") ? "&" : "?"}end=${gate.previewSeconds}`
-      : source.embedUrl;
+  /**
+   * URL pemutar yang dipakai setelah klik pertama.
+   *
+   * `autoplay=1` adalah inti perbaikan "dua klik": mengklik sampul sudah
+   * dihitung sebagai interaksi pengguna, jadi browser mengizinkan pemutaran
+   * otomatis. Tanpa parameter ini, iframe terbuka dalam keadaan berhenti dan
+   * pengunjung harus menekan play kedua kalinya di dalam pemutar.
+   *
+   * `mute=1` hanya untuk YouTube: Chrome/Safari tetap memblokir autoplay
+   * BERSUARA pada beberapa konfigurasi (mode hemat daya, situs tanpa
+   * interaksi sebelumnya). Video tetap berjalan, dan pengunjung bisa
+   * menaikkan suara lewat kontrol YouTube. Alternatifnya (memaksa bersuara)
+   * berisiko menghasilkan layar diam — persis keluhan awalnya.
+   */
+  const params = new URLSearchParams();
+  if (source.provider === "youtube") {
+    params.set("autoplay", "1");
+    params.set("mute", "1");
+    // Cuplikan terkunci: berhenti di detik yang ditentukan.
+    if (gateLocked && gate) params.set("end", String(gate.previewSeconds));
+  } else if (source.provider === "tiktok") {
+    // Parameter khusus player TikTok v1.
+    params.set("autoplay", "1");
+  }
+  // Instagram: iframe embed tidak menerima parameter autoplay yang
+  // didokumentasikan, jadi klik pertama hanya membuka pemutarnya. Tetap satu
+  // klik lebih sedikit daripada sebelumnya, karena sampulnya sudah terlihat.
+  const sep = source.embedUrl.includes("?") ? "&" : "?";
+  const embedUrl = params.toString()
+    ? `${source.embedUrl}${sep}${params.toString()}`
+    : source.embedUrl;
 
   // Berkas video langsung: pakai <video> native, tanpa facade (ringan).
   if (source.provider === "file") {
@@ -227,7 +244,18 @@ export function VideoEmbed({
     );
   }
 
-  // ===== Facade: menampilkan platform + tombol putar, belum memuat apa pun =====
+  // ===== Facade: sampul asli video + satu klik langsung memutar =====
+  //
+  // Versi sebelumnya menampilkan kotak generik berisi ikon platform. Klik
+  // pertama membuka iframe, lalu pengunjung harus menekan play lagi di dalam
+  // pemutar — dua klik untuk sesuatu yang seharusnya satu. Sekarang sampulnya
+  // gambar asli video (YouTube menyediakannya lewat i.ytimg.com) dan klik
+  // pertama langsung memuat pemutar dalam keadaan berjalan.
+  const posterFallback =
+    source.provider === "youtube" && posterTier === 1
+      ? `https://i.ytimg.com/vi/${source.id}/hqdefault.jpg`
+      : null;
+  const poster = posterTier === 2 ? null : (posterFallback ?? source.posterUrl);
   return (
     <figure className="mt-6">
       <button
@@ -235,37 +263,66 @@ export function VideoEmbed({
         onClick={() => setActive(true)}
         className={
           vertical
-            ? "group mx-auto flex w-full max-w-[420px] flex-col overflow-hidden rounded-3xl border border-sand bg-secondary text-left shadow-sm transition hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            : "group flex w-full flex-col overflow-hidden rounded-3xl border border-sand bg-secondary text-left shadow-sm transition hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            ? "group relative mx-auto flex w-full max-w-[420px] flex-col overflow-hidden rounded-3xl border border-sand bg-secondary text-left shadow-sm transition hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            : "group relative flex w-full flex-col overflow-hidden rounded-3xl border border-sand bg-secondary text-left shadow-sm transition hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         }
         aria-label={`${playLabel} — ${source.label}: ${title}`}
       >
         <div
-          className={`${ASPECT_CLASS[source.aspect]} relative grid w-full place-items-center bg-linear-to-br from-secondary-deep via-secondary to-[#0B3E68]`}
+          className={`${ASPECT_CLASS[source.aspect]} relative grid w-full place-items-center overflow-hidden bg-linear-to-br from-secondary-deep via-secondary to-[#0B3E68]`}
         >
-          {/* pola titik halus, senada dengan hero */}
-          <span aria-hidden className="dot-grid absolute inset-0 opacity-40" />
+          {poster ? (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element -- sampul
+                  pihak ketiga; next/image butuh domain diizinkan dan tidak
+                  memberi manfaat karena gambarnya sudah kecil dan di-cache CDN. */}
+              <img
+                src={poster}
+                alt=""
+                aria-hidden
+                loading="lazy"
+                decoding="async"
+                onError={() => setPosterTier((tier) => (tier === 0 && source.provider === "youtube" ? 1 : 2))}
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              {/* Selubung gelap: tanpa ini judul putih di atas foto terang
+                  (mis. ilustrasi latar putih) tidak terbaca. */}
+              <span aria-hidden className="absolute inset-0 bg-linear-to-t from-black/55 via-black/10 to-black/5" />
+            </>
+          ) : (
+            // Tanpa sampul (thumbnail gagal dimuat, atau platformnya memang
+            // tidak menyediakan): tetap latar bertema dan tetap tombol play —
+            // jangan kembali ke kotak ikon generik yang membuat orang ragu
+            // apakah bisa diklik.
+            <span aria-hidden className="dot-grid absolute inset-0 opacity-40" />
+          )}
+
+          {/* Tombol play. Selalu di tengah, di atas sampul. */}
           <span
-            className={`relative grid h-16 w-16 place-items-center rounded-full ${style.tint} text-white shadow-lg ring-4 ${style.ring} transition-transform group-hover:scale-105`}
+            className={`relative grid place-items-center rounded-full bg-white/95 text-primary shadow-lg transition-transform duration-200 group-hover:scale-105 group-hover:bg-white group-active:scale-95 ${
+              poster ? "h-14 w-14 sm:h-16 sm:w-16" : "h-16 w-16 sm:h-20 sm:w-20"
+            }`}
           >
-            {style.icon}
+            <Play size={poster ? 22 : 30} aria-hidden className="ml-0.5 fill-current" />
           </span>
-          <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[11px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-white/90 backdrop-blur">
+
+          <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1 text-[11px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-white backdrop-blur">
             {source.label}
           </span>
-        </div>
-        <span className="flex items-center justify-between gap-3 px-4 py-3">
-          <span className="inline-flex items-center gap-2 text-xs font-bold text-white">
-            <Play size={13} aria-hidden className="fill-current" />
-            {playLabel}
-          </span>
-          {gateLocked && gate ? (
-            // Pengunjung perlu tahu bahwa yang diputar hanya cuplikan —
-            // kalau tidak, video yang berhenti mendadak terasa rusak.
-            <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2 py-1 text-[10px] font-extrabold text-white">
+
+          {/* Badge cuplikan hanya untuk konten terkunci. */}
+          {gateLocked && gate && (
+            <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-primary px-2 py-1 text-[10px] font-extrabold text-white">
               <Lock size={9} aria-hidden /> {gate.labels.hint}
             </span>
-          ) : (
+          )}
+        </div>
+        <span className="flex items-center justify-between gap-3 px-4 py-2.5">
+          <span className="inline-flex items-center gap-2 text-xs font-bold text-white">
+            <Play size={12} aria-hidden className="fill-current" />
+            {playLabel}
+          </span>
+          {!(gateLocked && gate) && (
             <span className="text-[11px] sm:text-[10px] font-semibold text-white/55">{externalLabel}</span>
           )}
         </span>

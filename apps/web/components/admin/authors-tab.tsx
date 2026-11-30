@@ -232,11 +232,11 @@ function AuthorForm({
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <label>
           <span className={labelClass}>{dict.admin.authorNameLabel}</span>
-          <input required minLength={2} value={name} onChange={(e) => setName(e.target.value)} placeholder="Mira Adityasari, M.Psi." className={`mt-1.5 w-full ${inputClass}`} />
+          <input required minLength={2} value={name} onChange={(e) => setName(e.target.value)} placeholder="Nama penulis" className={`mt-1.5 w-full ${inputClass}`} />
         </label>
         <label>
           <span className={labelClass}>{dict.admin.authorTitleLabel}</span>
-          <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Psikolog Anak & Keluarga" className={`mt-1.5 w-full ${inputClass}`} />
+          <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Peran, mis. Penulis & Penyunting" className={`mt-1.5 w-full ${inputClass}`} />
         </label>
         <SlugField title={name} slug={slug} onChange={setSlug} locked={Boolean(initial)} />
         <label>
