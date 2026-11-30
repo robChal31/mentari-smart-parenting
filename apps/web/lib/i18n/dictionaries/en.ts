@@ -198,6 +198,18 @@ const en: Dictionary = {
     playVideo: "Play video",
     watchVideo: "Watch video",
     watchOn: "Open on {platform}",
+    paywall: {
+      kicker: "Members only",
+      title: "Keep reading",
+      body: "You've read the first {percent}% of this article. Sign up for free to unlock the rest, save articles, and follow your child's progress.",
+      ctaRegister: "Sign up free",
+      ctaLogin: "Already have an account? Log in",
+      note: "Free forever, no credit card required.",
+      videoTitle: "Video locked",
+      videoBody: "Sign up free to watch the full video.",
+      videoCta: "Sign up to watch",
+      lockedLabel: "Locked",
+    },
     notFound: "Content not found",
   },
   products: {

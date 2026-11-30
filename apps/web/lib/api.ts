@@ -166,7 +166,14 @@ export const api = {
   contents: (params: Record<string, string | undefined>) =>
     fetchServerPaginated<ContentSummaryDto>(`/contents${qs(params)}`),
   contentsFeatured: (limit = 4) => fetchServer<ContentSummaryDto[]>(`/contents/featured?limit=${limit}`),
-  contentBySlug: (slug: string) => fetchServer<ContentDetailDto>(`/contents/${encodeURIComponent(slug)}`),
+  /**
+   * Detail konten. `token` diteruskan supaya API bisa memutuskan utuh/potong:
+   * tanpa token, API memotong body dan sisa isi tidak pernah sampai ke sini.
+   */
+  contentBySlug: (slug: string, token?: string | null) =>
+    fetchServer<ContentDetailDto>(`/contents/${encodeURIComponent(slug)}`, {
+      headers: token ? { authorization: `Bearer ${token}` } : undefined,
+    }),
   search: (params: Record<string, string | undefined>) =>
     fetchServerPaginated<ContentSummaryDto>(`/search${qs(params)}`),
   products: (params: Record<string, string | undefined> = {}) =>

@@ -122,10 +122,19 @@ export interface ContentSummaryDto {
 }
 
 export interface ContentDetailDto extends ContentSummaryDto {
+  /**
+   * Isi artikel. Untuk pengunjung yang belum login, API sudah memotongnya
+   * (lihat truncateBodyForGuest) — jadi field ini TIDAK pernah berisi artikel
+   * penuh kalau request-nya tanpa token. Sisa isi memang tidak dikirim.
+   */
   body?: string | null;
   videoUrl?: string | null;
   metaTitle?: string | null;
   metaDescription?: string | null;
+  /** true bila `body` di atas terpotong karena pengunjung belum login. */
+  bodyTruncated?: boolean;
+  /** Persen body yang masih terbaca, untuk teks ajakan. 100 bila utuh. */
+  bodyVisiblePercent?: number;
   recommendedProducts: ProductDto[];
   relatedContents: ContentSummaryDto[];
 }

@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { prisma } from '@mentari/database';
-import type { ContentDetailDto, ContentListQuery } from '@mentari/shared';
+import { truncateBodyForGuest, type ContentDetailDto, type ContentListQuery } from '@mentari/shared';
 import {
   contentInclude,
   serializeContentSummary,
@@ -64,12 +64,24 @@ export class ContentsService {
     return rows.map(serializeContentSummary);
   }
 
-  async findBySlug(slug: string): Promise<ContentDetailDto | null> {
+  /**
+   * Detail konten berdasarkan slug.
+   *
+   * `isMember` menentukan apakah `body` dikirim utuh. Untuk pengunjung, body
+   * dipotong DI SINI — bukan di web — supaya sisa artikel tidak pernah
+   * meninggalkan server. Kalau pemotongan dilakukan di komponen klien,
+   * seluruh isi tetap ikut terkirim di HTML dan bisa dibaca dari devtools.
+   */
+  async findBySlug(slug: string, isMember = false): Promise<ContentDetailDto | null> {
     const row = await prisma.content.findFirst({
       where: { slug, status: PUBLISHED },
       include: contentInclude,
     });
     if (!row) return null;
+
+    const gated = isMember
+      ? { body: row.body ?? null, truncated: false, visiblePercent: 100 }
+      : truncateBodyForGuest(row.body);
 
     const [relatedRaw, recommendedProducts] = await Promise.all([
       prisma.content.findMany({
@@ -93,7 +105,9 @@ export class ContentsService {
 
     return {
       ...serializeContentSummary(row),
-      body: row.body ?? null,
+      body: gated.body,
+      bodyTruncated: gated.truncated,
+      bodyVisiblePercent: gated.visiblePercent,
       videoUrl: row.videoUrl ?? null,
       metaTitle: row.metaTitle ?? null,
       metaDescription: row.metaDescription ?? null,
