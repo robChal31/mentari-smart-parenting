@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { prisma } from '@mentari/database';
-import { truncateBodyForGuest, type ContentDetailDto, type ContentListQuery } from '@mentari/shared';
+import { isLockedForGuest, type ContentDetailDto, type ContentListQuery } from '@mentari/shared';
 import {
   contentInclude,
   serializeContentSummary,
@@ -67,10 +67,9 @@ export class ContentsService {
   /**
    * Detail konten berdasarkan slug.
    *
-   * `isMember` menentukan apakah `body` dikirim utuh. Untuk pengunjung, body
-   * dipotong DI SINI — bukan di web — supaya sisa artikel tidak pernah
-   * meninggalkan server. Kalau pemotongan dilakukan di komponen klien,
-   * seluruh isi tetap ikut terkirim di HTML dan bisa dibaca dari devtools.
+   * Hanya konten PREMIUM yang dikunci. Untuk pengunjung, body premium tidak
+   * dikirim sama sekali dari sini — bukan dipotong lalu dikirim, bukan
+   * disembunyikan CSS. Konten non-premium selalu utuh untuk siapa pun.
    */
   async findBySlug(slug: string, isMember = false): Promise<ContentDetailDto | null> {
     const row = await prisma.content.findFirst({
@@ -79,9 +78,13 @@ export class ContentsService {
     });
     if (!row) return null;
 
-    const gated = isMember
-      ? { body: row.body ?? null, truncated: false, visiblePercent: 100 }
-      : truncateBodyForGuest(row.body);
+    // `isPremium` dibaca dari baris database, bukan dari klien: kalau klien
+    // yang mengirim flag "ini premium", siapa pun bisa memintanya terpotong
+    // atau utuh sesuka hati.
+    const locked = isLockedForGuest(Boolean(row.isPremium), isMember);
+    const gated = locked
+      ? { body: null, visiblePercent: 0 }
+      : { body: row.body ?? null, visiblePercent: 100 };
 
     const [relatedRaw, recommendedProducts] = await Promise.all([
       prisma.content.findMany({
@@ -106,7 +109,8 @@ export class ContentsService {
     return {
       ...serializeContentSummary(row),
       body: gated.body,
-      bodyTruncated: gated.truncated,
+      /** true bila isi dikunci karena premium dan pengunjung belum login. */
+      locked,
       bodyVisiblePercent: gated.visiblePercent,
       videoUrl: row.videoUrl ?? null,
       metaTitle: row.metaTitle ?? null,

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import {
-  BadgeCheck, CalendarDays, ChevronRight, Clock, Eye, Play, Tag,
+  BadgeCheck, CalendarDays, ChevronRight, Clock, Crown, Eye, Play, Tag,
 } from "lucide-react";
 import { api } from "@/lib/api";
 import { renderContentBody } from "@/lib/content-body";
@@ -52,24 +52,22 @@ export default async function ContentDetailPage({ params }: PageProps) {
   // Recommended products appear in a single place (the sidebar, right rail) —
   // inline/bottom placements were removed to declutter the article.
   //
-  // Isi artikel dipotong oleh API, bukan di sini. Pemotongan di server-render
-  // web pernah dicoba dan salah: sisa isi harus ikut dikirim ke komponen klien
-  // supaya anggota bisa menyambungnya, artinya pengunjung tetap menerima
-  // artikel penuh di HTML. Sekarang API yang memutuskan — tanpa token, sisa
-  // isi tidak pernah meninggalkan server.
+  // Yang dikunci hanya konten premium, dan keputusannya dibuat API: tanpa
+  // login, body konten premium tidak dikirim sama sekali. Konten biasa
+  // (mayoritas) terbuka penuh untuk semua orang.
   const token = await readSessionToken();
   const content = await api.contentBySlug(slug, token);
   if (!content) notFound();
-  const gatedLocked = content.bodyTruncated === true;
-  const visiblePercent = content.bodyVisiblePercent ?? 100;
+  const locked = content.locked === true;
   const sidebarProducts = content.recommendedProducts.slice(0, 3);
   const duration = formatDuration(content.videoDuration, dict.time);
   const videoSource = parseVideoUrl(content.videoUrl);
 
-  // Video ikut dikunci. YouTube masih bisa dipratinjau beberapa detik;
-  // TikTok/Instagram tidak punya pembatas durasi di embed-nya.
+  // Video konten premium: 10 detik pertama saja. YouTube bisa dibatasi lewat
+  // parameter `end`; TikTok/Instagram tidak punya pembatas durasi di embed-nya,
+  // jadi keduanya tampil sebagai kartu terkunci.
   const videoGate = {
-    locked: gatedLocked,
+    locked,
     previewSeconds: VIDEO_PREVIEW_SECONDS,
     slug: content.slug,
     allowPreview: videoSource?.provider === "youtube",
@@ -150,6 +148,14 @@ export default async function ContentDetailPage({ params }: PageProps) {
                 {group.name}
               </Link>
             ))}
+            {/* Penanda premium di deret badge, bukan melayang di atas judul:
+                pengunjung tahu sejak awal ini konten berbayar-gratis-akun,
+                sebelum membaca dan kecewa di tengah. */}
+            {content.isPremium && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-3 py-1 text-[11px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-cream">
+                <Crown size={11} aria-hidden /> {dict.contentDetail.paywall.lockedLabel}
+              </span>
+            )}
           </div>
 
           <h1 className="mt-4 font-heading text-3xl font-extrabold leading-[1.18] tracking-tight text-secondary sm:text-4xl">
@@ -170,9 +176,15 @@ export default async function ContentDetailPage({ params }: PageProps) {
             </div>
             <div className="flex flex-wrap items-center gap-3 text-[11px] font-medium text-muted">
               <span className="inline-flex items-center gap-1"><CalendarDays size={12} aria-hidden />{formatDate(content.publishedAt, locale)}</span>
-              {content.readTime && <span className="inline-flex items-center gap-1"><Clock size={12} aria-hidden />{format(dict.contentDetail.minutesRead, { minutes: content.readTime })}</span>}
+              {/* Waktu baca untuk artikel; durasi untuk video. Menampilkan
+                  keduanya sekaligus (dulu: "4 mnt baca" lalu "4 menit") hanya
+                  membuat pembaca mengira ada dua angka berbeda. */}
+              {content.type === "VIDEO" && duration ? (
+                <span className="inline-flex items-center gap-1"><Clock size={12} aria-hidden />{duration}</span>
+              ) : (
+                content.readTime && <span className="inline-flex items-center gap-1"><Clock size={12} aria-hidden />{format(dict.contentDetail.minutesRead, { minutes: content.readTime })}</span>
+              )}
               <span className="inline-flex items-center gap-1"><Eye size={12} aria-hidden />{format(dict.contentDetail.viewsSeen, { views: formatViews(content.viewCount, dict.time) })}</span>
-              {duration && <span className="inline-flex items-center gap-1"><Clock size={12} aria-hidden />{duration}</span>}
             </div>
             <div className="ml-auto">
               <BookmarkButton contentId={content.id} />
@@ -205,15 +217,15 @@ export default async function ContentDetailPage({ params }: PageProps) {
             );
           })()}
 
-          {/* Body. `gated.visible` sudah dipotong di server: sisa artikel
-              tidak ada di HTML yang dikirim ke browser. */}
+          {/* Body. Untuk konten premium tanpa login, `content.body` null —
+              isinya memang tidak pernah dikirim API, bukan disembunyikan CSS. */}
           {content.body && (
             <div className="prose-mentari mt-4 max-w-none">
-              {renderContentBody(content.body ?? null)}
+              {renderContentBody(content.body)}
             </div>
           )}
-          {gatedLocked && (
-            <ContentPaywall slug={content.slug} percent={visiblePercent} labels={dict.contentDetail.paywall} />
+          {locked && (
+            <ContentPaywall slug={content.slug} labels={dict.contentDetail.paywall} />
           )}
 
           {/* Tags */}
