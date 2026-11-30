@@ -1,48 +1,26 @@
 /**
- * Aturan pemotongan konten untuk pengunjung yang belum login.
+ * Aturan akses konten.
  *
- * Ditaruh di packages/shared supaya API (yang memotong) dan web (yang
- * menampilkan ajakan) memakai angka dan aturan yang sama. Kalau keduanya
- * punya salinan sendiri, cepat atau lambat keduanya berbeda dan pengunjung
- * melihat "baca 32%" padahal yang terkirim 60%.
+ * Modelnya sederhana dan disengaja: hanya konten premium yang butuh login.
+ * Konten non-premium dibaca/ditonton utuh oleh siapa pun — membatasi semua
+ * konten (versi sebelumnya) membuat pengunjung tidak pernah tahu kualitas
+ * isinya, dan itu justru menurunkan keinginan mendaftar.
+ *
+ * `isPremium` sudah ada di tabel contents dan bisa diatur dari panel admin,
+ * jadi tidak perlu kolom baru.
  */
 
-/** Porsi body yang boleh dibaca pengunjung. */
-export const LOCKED_BODY_RATIO = 0.35;
-
-/** Minimal 2 blok, supaya artikel pendek tetap terasa bisa dibaca. */
-export const MIN_VISIBLE_BLOCKS = 2;
-
-/** Maksimal 6 blok, supaya artikel panjang tidak membanjiri layar pertama. */
-export const MAX_VISIBLE_BLOCKS = 6;
-
-/** Detik video yang boleh ditonton sebelum dijeda. */
-export const VIDEO_PREVIEW_SECONDS = 45;
+/** Detik video premium yang boleh ditonton pengunjung sebelum dijeda. */
+export const VIDEO_PREVIEW_SECONDS = 10;
 
 /**
- * Potong body untuk pengunjung.
+ * Apakah konten ini terkunci untuk orang yang belum login?
  *
- * Mengembalikan `truncated: false` bila body terlalu pendek untuk dipotong —
- * memotong artikel 2 blok menyisakan satu paragraf dan justru terasa rusak.
+ * Satu tempat for the whole app: API memakai ini untuk memutuskan apakah
+ * body dikirim utuh, web memakai ini untuk memutuskan paywall dan kunci video.
+ * Kalau keduanya punya salinan logika sendiri, cepat atau lambat badge
+ * "premium" di kartu dan isi yang benar-benar terkirim akan berbeda.
  */
-export function truncateBodyForGuest(body: string | null | undefined): {
-  body: string | null;
-  truncated: boolean;
-  visiblePercent: number;
-} {
-  const blocks = (body ?? "").split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
-  if (!body || blocks.length <= MIN_VISIBLE_BLOCKS) {
-    return { body: body ?? null, truncated: false, visiblePercent: 100 };
-  }
-
-  const count = Math.min(
-    MAX_VISIBLE_BLOCKS,
-    Math.max(MIN_VISIBLE_BLOCKS, Math.round(blocks.length * LOCKED_BODY_RATIO)),
-  );
-
-  return {
-    body: blocks.slice(0, count).join("\n\n"),
-    truncated: true,
-    visiblePercent: Math.round((count / blocks.length) * 100),
-  };
+export function isLockedForGuest(isPremium: boolean, isMember: boolean): boolean {
+  return isPremium && !isMember;
 }

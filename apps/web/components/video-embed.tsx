@@ -89,6 +89,10 @@ export function VideoEmbed({
 }) {
   const [active, setActive] = useState(false);
   const [blocked, setBlocked] = useState(false);
+  // Cuplikan YouTube sudah habis: pemutar diganti kartu terkunci. Parameter
+  // `end` saja tidak cukup — pengunjung bisa menekan putar ulang atau menggeser
+  // progres, dan embed akan memutar terus.
+  const [previewEnded, setPreviewEnded] = useState(false);
   const gateLocked = Boolean(gate?.locked);
 
   // ===== Kartu terkunci: tidak ada pemutar sama sekali =====
@@ -157,6 +161,22 @@ export function VideoEmbed({
   const vertical = source.aspect !== "16/9";
 
   if (active) {
+    // Batas keras untuk pengunjung: setelah cuplikan habis, iframe dibuang dan
+    // diganti kartu terkunci. Tanpa ini, `?end=10` hanya memindahkan titik
+    // berhenti — menekan putar ulang memutar lagi dari awal, berkali-kali.
+    if (gateLocked && gate && previewEnded) {
+      return (
+        <LockedVideoCard
+          labels={gate.labels}
+          slug={gate.slug}
+          title={title}
+          aspect={ASPECT_CLASS[source.aspect]}
+          vertical={vertical}
+          providerIcon={style.icon}
+        />
+      );
+    }
+
     return (
       <figure className="mt-6">
         <div
@@ -174,19 +194,35 @@ export function VideoEmbed({
             allowFullScreen
             referrerPolicy="strict-origin-when-cross-origin"
             loading="lazy"
+            onLoad={
+              gateLocked && gate
+                ? () => {
+                    // Embed tidak memberi tahu posisi waktunya, jadi durasi
+                    // cuplikan dijadikan batas atas: begitu 10 detik lewat,
+                    // pemutar dilepas. Kalau pengunjung menjeda, hitungannya
+                    // tetap jalan — sedikit longgar, tapi tidak bisa diakali.
+                    window.setTimeout(() => setPreviewEnded(true), gate.previewSeconds * 1000);
+                  }
+                : undefined
+            }
           />
         </div>
-        <figcaption className="mt-2 flex items-center justify-end gap-1.5 text-[11px] text-muted">
-          <ExternalLink size={11} aria-hidden />
-          <a
-            href={source.originalUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold transition hover:text-primary hover:underline"
-          >
-            {externalLabel}
-          </a>
-        </figcaption>
+        {/* Tautan "buka di platform" hanya untuk konten yang terbuka. Untuk
+            konten terkunci, tautan itu sama saja dengan membuka videonya utuh
+            di tab baru — pintu belakang yang membatalkan seluruh gerbang. */}
+        {!(gateLocked && gate) && (
+          <figcaption className="mt-2 flex items-center justify-end gap-1.5 text-[11px] text-muted">
+            <ExternalLink size={11} aria-hidden />
+            <a
+              href={source.originalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold transition hover:text-primary hover:underline"
+            >
+              {externalLabel}
+            </a>
+          </figcaption>
+        )}
       </figure>
     );
   }
@@ -270,19 +306,19 @@ function LockedVideoCard({
             : `relative grid w-full place-items-center overflow-hidden rounded-3xl border border-sand bg-secondary-soft/40 ${aspect}`
         }
       >
-        <div aria-hidden className="absolute inset-0 bg-linear-to-br from-secondary-soft/60 to-cream/20" />
+        <div aria-hidden className="absolute inset-0 bg-linear-to-br from-sand/50 to-cream/30" />
         <div className="relative px-6 text-center">
-          <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-white/80 text-secondary shadow-sm">
+          <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-secondary text-cream">
             {providerIcon}
           </span>
-          <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/85 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-secondary backdrop-blur">
+          <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-secondary px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-cream">
             <Lock size={10} aria-hidden /> {labels.title}
           </p>
           <p className="mt-2 text-sm font-semibold text-secondary">{title}</p>
-          <p className="mt-1 text-xs leading-5 text-ink/60">{labels.body}</p>
+          <p className="mt-1 text-xs leading-5 text-ink/65">{labels.body}</p>
           <Link
-            href={`/register?next=${encodeURIComponent(`/contents/${slug}`)}`}
-            className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-white shadow-[0_8px_20px_rgba(193,78,34,0.25)] transition hover:bg-primary-deep"
+            href={`/login?next=${encodeURIComponent(`/contents/${slug}`)}`}
+            className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-white transition hover:bg-primary-deep"
           >
             {labels.cta}
           </Link>
