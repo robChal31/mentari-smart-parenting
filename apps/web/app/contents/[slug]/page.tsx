@@ -246,14 +246,11 @@ export default async function ContentDetailPage({ params }: PageProps) {
 
           {/* Author box */}
           {content.authorName && (
-            <div className="mt-8 flex items-start gap-4 rounded-3xl border border-sand bg-secondary-soft/30 p-5">
+            <div className="mt-8 flex items-start gap-4 rounded-3xl border border-sand bg-secondary-soft p-5">
               <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-secondary text-lg font-extrabold text-white">
                 {content.authorName.split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase()}
               </span>
               <div>
-                <p className="inline-flex items-center gap-1.5 text-[11px] sm:text-[10px] font-extrabold uppercase tracking-[0.16em] text-accent-deep">
-                  <BadgeCheck size={12} aria-hidden /> {dict.contentDetail.verifiedAuthor}
-                </p>
                 <p className="mt-1 font-heading text-base font-bold text-secondary">{content.authorName}</p>
                 <p className="text-xs text-muted">{content.authorTitle}</p>
                 <p className="mt-2 text-xs leading-5 text-muted">
