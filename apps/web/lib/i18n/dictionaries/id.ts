@@ -276,7 +276,7 @@ const id = {
     passwordMin: "(min. 8 karakter)",
     passwordMinError: "Password minimal 8 karakter.",
     registerSideTitleA: "Bergabung dengan",
-    registerSideTitleB: "100.000+ Orang Tua Indonesia",
+    registerSideTitleB: "Orang Tua Indonesia Lainnya",
     registerSideSub: "Gratis selamanya. Dapatkan konten ahli, lacak tumbuh kembang anak, dan kumpulkan badge setiap minggu.",
     registerSidePoints: [
       "Profil anak tak terbatas untuk setiap balita Anda",

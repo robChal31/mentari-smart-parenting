@@ -277,8 +277,8 @@ const en: Dictionary = {
     registerFailed: "Sign-up failed. Please try again.",
     passwordMin: "(min. 8 characters)",
     passwordMinError: "Password must be at least 8 characters.",
-    registerSideTitleA: "Join",
-    registerSideTitleB: "100,000+ Indonesian Parents",
+    registerSideTitleA: "Join Other",
+    registerSideTitleB: "Indonesian Parents",
     registerSideSub: "Free forever. Get expert content, track your child's development, and collect badges every week.",
     registerSidePoints: [
       "Unlimited child profiles for every little one of yours",
