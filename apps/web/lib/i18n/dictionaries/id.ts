@@ -153,8 +153,8 @@ const id = {
   contents: {
     kicker: "Perpustakaan Mentari",
     title: "Jelajah Konten Parenting",
-    subtitleTotal: "{total} konten ditemukan · dikurasi psikolog, dokter anak, dan pendidik Mentari.",
-    subtitleAll: "Semua konten · dikurasi psikolog, dokter anak, dan pendidik Mentari.",
+    subtitleTotal: "{total} konten ditemukan · Hadirkan wawasan dan inspirasi seputar parenting dan pendidikan anak.",
+    subtitleAll: "Semua konten · Hadirkan wawasan dan inspirasi seputar parenting dan pendidikan anak.",
     filterTitle: "Filter",
     reset: "Atur ulang",
     keyword: "Kata kunci",
