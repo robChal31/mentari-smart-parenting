@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Sun } from "lucide-react";
 import { NewsletterForm } from "./newsletter-form";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
+import Image from "next/image";
 
 export async function SiteFooter() {
   const { dict } = await getDictionary();
@@ -21,12 +22,13 @@ export async function SiteFooter() {
 
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="grid h-8 w-8 place-items-center rounded-xl bg-white/10">
-              <Sun size={17} className="text-accent-on-dark" fill="currentColor" aria-hidden />
-            </span>
-            <p className="font-heading font-extrabold text-white">Mentari Smart Parent</p>
-          </div>
+          <Image
+            src="/images/mentari_logo_navbar.png"
+            alt="Mentari Smart Parent"
+            width={720}
+            height={266}
+            className="h-10 w-auto"
+          />
           <p className="mt-3 text-sm leading-6 text-white/65">{dict.footer.tagline}</p>
         </div>
         <nav aria-label={dict.footer.exploreCol}>

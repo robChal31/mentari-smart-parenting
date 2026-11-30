@@ -7,6 +7,7 @@ import { Eye, EyeOff, Loader2, LogIn, Sun } from "lucide-react";
 import { useAuth } from "@/components/auth-provider";
 import { useDictionary } from "@/components/i18n-provider";
 import { ApiError } from "@/lib/client-api";
+import Image from "next/image";
 
 export default function LoginPage() {
   return (
@@ -48,8 +49,7 @@ function LoginForm() {
       {/* Side panel */}
       <aside className="hidden flex-col justify-between overflow-hidden rounded-[2rem] bg-secondary p-10 text-white lg:flex">
         <div>
-          <Sun size={40} className="text-accent-on-dark" fill="currentColor" aria-hidden />
-          <h1 className="mt-6 font-heading text-3xl font-extrabold leading-snug">{dict.auth.loginSideTitleA}<br />{dict.auth.loginSideTitleB}</h1>
+          <h1 className="font-heading text-3xl font-extrabold leading-snug">{dict.auth.loginSideTitleA}<br />{dict.auth.loginSideTitleB}</h1>
           <p className="mt-3 max-w-sm text-sm leading-6 text-white/75">{dict.auth.loginSideSub}</p>
         </div>
         <ul className="mt-8 space-y-3 text-sm text-white/80">
