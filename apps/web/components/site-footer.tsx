@@ -23,7 +23,7 @@ export async function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
         <div>
           <Image
-            src="/images/mentari_logo_navbar.png"
+            src="/images/mentari_logo_navbar_spaced.png"
             alt="Mentari Smart Parent"
             width={720}
             height={266}

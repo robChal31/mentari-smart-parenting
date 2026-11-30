@@ -13,7 +13,7 @@ export function Logo() {
       aria-label={dict.logo.homeAria}
     >
       <Image
-        src="/images/mentari_logo_navbar.png"
+        src="/images/mentari_logo_navbar_spaced.png"
         alt={dict.logo.homeAria}
         width={720}
         height={266}
