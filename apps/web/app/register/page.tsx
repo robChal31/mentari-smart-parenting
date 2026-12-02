@@ -30,7 +30,7 @@ export default function RegisterPage() {
     setBusy(true);
     try {
       await register(fullName.trim(), email.trim(), password);
-      router.push("/profile?welcome=1");
+      router.push("/contents");
     } catch (err) {
       setError(err instanceof ApiError ? err.message : dict.auth.registerFailed);
     } finally {
