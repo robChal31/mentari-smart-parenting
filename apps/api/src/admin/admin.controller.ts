@@ -85,6 +85,21 @@ export class AdminController {
     return this.sendCsv(res, await this.exporter.exportInsight(parseRange(from, to)));
   }
 
+  /**
+   * Ekspor daftar pengguna. Sengaja **ADMIN saja**, berbeda dari ekspor konten/
+   * produk yang juga boleh EDITOR: file ini memuat email seluruh akun, dan
+   * EDITOR adalah peran penyunting konten, bukan pengelola pengguna.
+   */
+  @Roles('ADMIN')
+  @Get('export/users')
+  async exportUsers(
+    @Res() res: Response,
+    @Query('from') from?: string,
+    @Query('to') to?: string,
+  ) {
+    return this.sendCsv(res, await this.exporter.exportUsers(parseRange(from, to)));
+  }
+
   private sendCsv(
     res: Response,
     result: { filename: string; body: string; truncated: boolean },

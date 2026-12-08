@@ -263,4 +263,62 @@ export class AdminExportService {
       truncated: views.length >= EXPORT_ROW_LIMIT * 5 || clicks.length >= EXPORT_ROW_LIMIT * 5,
     };
   }
+
+  /**
+   * Laporan pengguna: satu baris per akun.
+   *
+   * Rentang tanggal di sini berarti **tanggal pendaftaran**, bukan aktivitas.
+   * Itu pilihan yang disengaja: pertanyaan yang biasa diajukan tentang daftar
+   * pengguna adalah "siapa yang bergabung bulan ini", bukan "siapa yang
+   * membuka halaman bulan ini" — yang kedua sudah dijawab laporan harian.
+   *
+   * Yang dimuat hanya ringkasan yang memang sudah ditampilkan di tab Pengguna
+   * (peran, status, jumlah anak/bookmark, terakhir masuk, poin). Tidak ada
+   * email pelengkap, nomor telepon, atau isi aktivitas: file ini berpindah
+   * tangan lewat unduhan, jadi isinya dijaga seminimal mungkin selagi tetap
+   * berguna.
+   */
+  async exportUsers(range: ExportRange): Promise<CsvResult> {
+    const users = await prisma.user.findMany({
+      where: range.from || range.to
+        ? { createdAt: { ...(range.from ? { gte: range.from } : {}), ...(range.to ? { lte: range.to } : {}) } }
+        : undefined,
+      include: {
+        _count: { select: { children: true, bookmarks: true, contentViews: true, productClicks: true } },
+        gamificationProfile: { select: { totalPoints: true, level: true, currentStreak: true } },
+      },
+      orderBy: { createdAt: 'desc' },
+      take: EXPORT_ROW_LIMIT + 1,
+    });
+
+    const truncated = users.length > EXPORT_ROW_LIMIT;
+    const rows = truncated ? users.slice(0, EXPORT_ROW_LIMIT) : users;
+
+    const columns: Array<CsvColumn<(typeof rows)[number]>> = [
+      { header: 'ID', value: (u) => u.id },
+      { header: 'Nama', value: (u) => u.fullName },
+      { header: 'Email', value: (u) => u.email },
+      { header: 'Peran', value: (u) => u.role },
+      { header: 'Aktif', value: (u) => (u.isActive ? 'ya' : 'tidak') },
+      { header: 'Terdaftar', value: (u) => u.createdAt },
+      { header: 'Terakhir masuk', value: (u) => u.lastLoginAt },
+      { header: 'Jumlah anak', value: (u) => u._count.children },
+      { header: 'Bookmark', value: (u) => u._count.bookmarks },
+      { header: 'Konten dibaca', value: (u) => u._count.contentViews },
+      { header: 'Klik produk', value: (u) => u._count.productClicks },
+      { header: 'Poin', value: (u) => u.gamificationProfile?.totalPoints ?? 0 },
+      { header: 'Level', value: (u) => u.gamificationProfile?.level ?? 1 },
+      { header: 'Streak', value: (u) => u.gamificationProfile?.currentStreak ?? 0 },
+    ];
+
+    return {
+      // Daftar pengguna adalah potret "saat ini", bukan periode aktivitas, jadi
+      // namanya memakai tanggal unduh — bukan rentang pendaftaran — agar tidak
+      // terbaca seolah isinya hanya user yang mendaftar di rentang itu.
+      // Rentangnya tetap ikut dicantumkan supaya file tidak tertukar.
+      filename: filename('laporan-pengguna', range),
+      body: buildCsv(rows, columns),
+      truncated,
+    };
+  }
 }

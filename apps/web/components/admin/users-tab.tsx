@@ -8,6 +8,7 @@ import { Combobox } from "@/components/combobox";
 import { intlTag } from "@/lib/i18n/config";
 import { format } from "@/lib/i18n/format";
 import { AdminPagination } from "./admin-pagination";
+import { ExportButton } from "./export-button";
 
 interface AdminUser {
   id: string; email: string; fullName: string; role: "USER" | "ADMIN" | "EDITOR" | "MODERATOR";
@@ -54,6 +55,16 @@ export function UsersTab() {
   return (
     <div className="space-y-2">
       {loadError && <AdminErrorBanner onRetry={load} />}
+      {/* Tab ini hanya untuk ADMIN, jadi tombolnya tidak perlu dicek peran
+          lagi — menunya sendiri sudah disembunyikan untuk peran lain.
+          Diletakkan sebaris dengan hitungan pengguna supaya tidak jadi tombol
+          menggantung di atas tabel. */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted">
+          {busy ? dict.admin.loading : format(dict.admin.usersCount, { count: total })}
+        </span>
+        <ExportButton kind="users" />
+      </div>
     <div className="overflow-x-auto surface md:overflow-visible">      <table className="w-full min-w-[720px] text-left text-xs">
         <thead className="bg-cream/50 text-[9px] font-extrabold uppercase tracking-[0.16em] text-muted">
           <tr>

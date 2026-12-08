@@ -63,6 +63,11 @@ Atau per app: `pnpm dev:web` / `pnpm dev:api`.
   memuat semua item plus kolom seumur hidup dan kolom "dalam periode". Laporan ringkasan
   menulis satu baris per tanggal — hari tanpa aktivitas tetap muncul sebagai 0 agar tren tidak
   menipu. Batas 20.000 baris per file; header `X-Export-Truncated` menandai file yang dipotong.
+- **Laporan pengguna (admin)** — tab **Pengguna** punya tombol Unduh CSV sendiri, khusus `ADMIN`
+  (EDITOR tidak melihat tabnya dan endpoint menolak 403). Satu baris per akun: peran, status,
+  tanggal daftar, terakhir masuk, jumlah anak/bookmark, konten dibaca, klik produk, poin/level/streak.
+  Rentang tanggal di sini berarti **tanggal pendaftaran** — bukan aktivitas, karena itu sudah
+  dijawab laporan harian.
 
 ## Production deployment
 
@@ -238,7 +243,7 @@ Rate-limit-friendly, validasi Zod di boundary (`@mentari/shared`), RBAC via `@Ro
 | Gamifikasi | `GET /gamification/me`, `GET /gamification/badges` |
 | Analytics | `POST /analytics/product-clicks` (public) |
 | Upload (`ADMIN`/`EDITOR`) | `POST /uploads?kind=image\|any&subdir=content\|product\|learning-path\|author\|child` (multipart field `file`), `DELETE /uploads?url=…`, `GET /uploads/rules`, `GET /uploads/usage` |
-| Admin (`ADMIN`/`EDITOR`) | `GET /admin/overview`, CRUD `/admin/contents` · `/admin/products` · `/admin/categories`, `DELETE /admin/products/:id` (soft-delete) + `PATCH /admin/products/:id/restore`, `GET /admin/users` + `PATCH /admin/users/:id/role` (ADMIN), content↔product mappings, ekspor CSV `GET /admin/export/{contents,products,insight}?from&to` |
+| Admin (`ADMIN`/`EDITOR`) | `GET /admin/overview`, CRUD `/admin/contents` · `/admin/products` · `/admin/categories`, `DELETE /admin/products/:id` (soft-delete) + `PATCH /admin/products/:id/restore`, `GET /admin/users` + `PATCH /admin/users/:id/role` (ADMIN), content↔product mappings, ekspor CSV `GET /admin/export/{contents,products,insight}?from&to`, `GET /admin/export/users?from&to` (ADMIN saja) |
 
 Prioritas mesin rekomendasi: **1)** mapping manual konten↔produk (`ContentProduct`, relevanceScore) → **2)** kecocokan age-group produk↔konten → **3)** fallback produk unggulan.
 

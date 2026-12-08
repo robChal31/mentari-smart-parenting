@@ -467,6 +467,7 @@ const id = {
     exportCsv: "Unduh CSV",
     exportRange: "Rentang tanggal",
     exportRangeHint: "Kosongkan untuk semua waktu. Tanggal membatasi aktivitas (kunjungan/klik), bukan daftar kontennya.",
+    exportUsersHint: "Kosongkan untuk semua pengguna. Tanggal di sini adalah tanggal pendaftaran akun.",
     exportFrom: "Dari",
     exportTo: "Sampai",
     exportInvalidRange: "Tanggal \"dari\" harus sebelum \"sampai\".",
@@ -669,6 +670,7 @@ const id = {
     paginationRange: "Menampilkan {first}–{last} dari {total}",
     prevPage: "Sebelumnya",
     nextPage: "Berikutnya",
+    usersCount: "{count} pengguna",
     noUsers: "Belum ada pengguna.",
   },
   static: {
