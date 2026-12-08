@@ -3,11 +3,14 @@ import {
   Controller,
   Delete,
   Get,
+  Header,
   Param,
   Patch,
   Post,
   Query,
+  Res,
 } from '@nestjs/common';
+import type { Response } from 'express';
 import { z } from 'zod';
 import {
   contentProductSchema,
@@ -37,6 +40,7 @@ import { Roles } from '../common/decorators/roles.decorator';
 import { ZodValidationPipe } from '../common/pipes/zod-validation.pipe';
 import { ok, paginated } from '../common/interceptors/response.interceptor';
 import { AdminService } from './admin.service';
+import { AdminExportService, parseRange } from './admin-export.service';
 
 const roleSchema = z.object({ role: z.enum(['USER', 'ADMIN', 'EDITOR', 'MODERATOR']) });
 const communityToggleSchema = z.object({ value: z.boolean() });
@@ -44,7 +48,56 @@ const communityToggleSchema = z.object({ value: z.boolean() });
 @Roles('ADMIN', 'EDITOR')
 @Controller('admin')
 export class AdminController {
-  constructor(private readonly admin: AdminService) {}
+  constructor(
+    private readonly admin: AdminService,
+    private readonly exporter: AdminExportService,
+  ) {}
+
+  // ---------- Ekspor laporan (CSV) ----------
+  //
+  // Ditulis langsung ke Response, bukan lewat `ok()`, karena isinya file —
+  // bukan JSON amplop. Header Content-Disposition memakai nama file yang
+  // dibuat server supaya konsisten di semua browser.
+  @Get('export/contents')
+  async exportContents(
+    @Res() res: Response,
+    @Query('from') from?: string,
+    @Query('to') to?: string,
+  ) {
+    return this.sendCsv(res, await this.exporter.exportContents(parseRange(from, to)));
+  }
+
+  @Get('export/products')
+  async exportProducts(
+    @Res() res: Response,
+    @Query('from') from?: string,
+    @Query('to') to?: string,
+  ) {
+    return this.sendCsv(res, await this.exporter.exportProducts(parseRange(from, to)));
+  }
+
+  @Get('export/insight')
+  async exportInsight(
+    @Res() res: Response,
+    @Query('from') from?: string,
+    @Query('to') to?: string,
+  ) {
+    return this.sendCsv(res, await this.exporter.exportInsight(parseRange(from, to)));
+  }
+
+  private sendCsv(
+    res: Response,
+    result: { filename: string; body: string; truncated: boolean },
+  ) {
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', `attachment; filename="${result.filename}"`);
+    // Header kustom ini bisa dibaca JavaScript (beda dengan Content-Disposition
+    // yang butuh expose-headers), dan dipakai UI untuk memberi tahu kalau
+    // file dipotong karena melebihi batas baris.
+    res.setHeader('X-Export-Truncated', result.truncated ? 'true' : 'false');
+    res.setHeader('Cache-Control', 'no-store');
+    res.send(result.body);
+  }
 
   // ---------- Overview ----------
   @Get('overview')

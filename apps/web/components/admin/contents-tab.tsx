@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { AdminErrorBanner } from "@/components/admin/admin-error";
 import { useDictionary } from "@/components/i18n-provider";
+import { ExportButton } from "@/components/admin/export-button";
 import { apiData, apiPaginated } from "@/lib/client-api";
 import { formatViews } from "@/lib/format";
 import { Combobox } from "@/components/combobox";
@@ -142,6 +143,7 @@ export function ContentsTab() {
           className="w-44"
           buttonClassName="inline-flex w-full items-center justify-between gap-2 rounded-2xl border border-sand bg-white px-4 py-2.5 text-sm outline-none transition focus:border-primary"
         />
+        <ExportButton kind="contents" />
         <button
           onClick={startCreate}
           className="inline-flex items-center gap-1.5 rounded-2xl bg-primary px-4 py-2.5 text-xs font-bold text-white hover:bg-primary-deep"

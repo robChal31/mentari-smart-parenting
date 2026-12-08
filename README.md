@@ -57,6 +57,12 @@ Atau per app: `pnpm dev:web` / `pnpm dev:api`.
 - **P1** — Profil anak multi-child + usia otomatis → age-group matching, Search, Bookmark, filter kategori/usia/tipe, fully responsive + skeleton loading.
 - **P2** (seeded & berfungsi) — Learning Paths (checklist progres), Milestone tracker per anak, Gamification (poin, streak harian, level, 10 badge), Community forum (thread, komentar, like).
 - **Analytics** — views konten 30/14 hari (grafik di admin), klik produk dengan konteks sumber.
+- **Laporan CSV (admin)** — tombol **Unduh CSV** ada di tab Ringkasan, Konten, dan Produk,
+  dengan rentang tanggal pilihan sendiri (`from`/`to`, kosong = semua waktu). Yang dibatasi
+  tanggal adalah **aktivitas** (kunjungan & klik), bukan katalog: laporan konten/produk tetap
+  memuat semua item plus kolom seumur hidup dan kolom "dalam periode". Laporan ringkasan
+  menulis satu baris per tanggal — hari tanpa aktivitas tetap muncul sebagai 0 agar tren tidak
+  menipu. Batas 20.000 baris per file; header `X-Export-Truncated` menandai file yang dipotong.
 
 ## Production deployment
 
@@ -232,7 +238,7 @@ Rate-limit-friendly, validasi Zod di boundary (`@mentari/shared`), RBAC via `@Ro
 | Gamifikasi | `GET /gamification/me`, `GET /gamification/badges` |
 | Analytics | `POST /analytics/product-clicks` (public) |
 | Upload (`ADMIN`/`EDITOR`) | `POST /uploads?kind=image\|any&subdir=content\|product\|learning-path\|author\|child` (multipart field `file`), `DELETE /uploads?url=…`, `GET /uploads/rules`, `GET /uploads/usage` |
-| Admin (`ADMIN`/`EDITOR`) | `GET /admin/overview`, CRUD `/admin/contents` · `/admin/products` · `/admin/categories`, `DELETE /admin/products/:id` (soft-delete) + `PATCH /admin/products/:id/restore`, `GET /admin/users` + `PATCH /admin/users/:id/role` (ADMIN), content↔product mappings |
+| Admin (`ADMIN`/`EDITOR`) | `GET /admin/overview`, CRUD `/admin/contents` · `/admin/products` · `/admin/categories`, `DELETE /admin/products/:id` (soft-delete) + `PATCH /admin/products/:id/restore`, `GET /admin/users` + `PATCH /admin/users/:id/role` (ADMIN), content↔product mappings, ekspor CSV `GET /admin/export/{contents,products,insight}?from&to` |
 
 Prioritas mesin rekomendasi: **1)** mapping manual konten↔produk (`ContentProduct`, relevanceScore) → **2)** kecocokan age-group produk↔konten → **3)** fallback produk unggulan.
 

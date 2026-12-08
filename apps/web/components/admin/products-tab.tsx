@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { AdminErrorBanner } from "@/components/admin/admin-error";
 import { useDictionary } from "@/components/i18n-provider";
+import { ExportButton } from "@/components/admin/export-button";
 import { apiData, apiPaginated } from "@/lib/client-api";
 import { format } from "@/lib/i18n/format";
 import { ProductForm } from "./product-form";
@@ -88,6 +89,7 @@ export function ProductsTab() {
           <Search size={15} className="shrink-0 text-muted" aria-hidden />
           <input value={q} onChange={(e) => changeQuery(e.target.value)} placeholder={dict.admin.productsSearchPlaceholder} aria-label={dict.admin.productsSearchPlaceholder} className="w-full bg-transparent text-sm outline-none" />
         </label>
+        <ExportButton kind="products" />
         <button onClick={startCreate} className="inline-flex items-center gap-1.5 rounded-2xl bg-primary px-4 py-2.5 text-xs font-bold text-white hover:bg-primary-deep">
           {showForm ? <X size={13} /> : <Plus size={13} />} {showForm ? dict.common.close : dict.admin.addProduct}
         </button>
