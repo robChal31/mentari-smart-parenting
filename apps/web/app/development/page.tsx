@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/components/auth-provider";
 import { DevelopmentPageSkeleton } from "@/components/page-skeleton";
+import { DevelopmentPreview } from "@/components/development-preview";
 import { useDictionary } from "@/components/i18n-provider";
 import { apiData } from "@/lib/client-api";
 import { Combobox } from "@/components/combobox";
@@ -149,11 +150,40 @@ export default function DevelopmentPage() {
 
   if (!loading && children.length === 0) {
     return (
-      <div className="mx-auto max-w-lg px-4 py-20 text-center">
-        <Baby size={48} className="mx-auto text-secondary/40" aria-hidden />
-        <h1 className="mt-4 font-heading text-2xl font-extrabold text-secondary">{dict.development.noChildrenTitle}</h1>
-        <p className="mt-2 text-sm text-muted">{dict.development.noChildrenSub}</p>
-        <Link href="/profile" className="mt-6 inline-block rounded-2xl bg-primary px-6 py-3 text-sm font-bold text-white hover:bg-primary-deep">{dict.development.addChildCta}</Link>
+      <div className="pt-12">
+        {/*
+          Pengunjung tanpa profil anak dulu hanya melihat satu kalimat dan satu
+          tombol, tanpa gambaran apa pun tentang isi halaman ini. Sekarang
+          pratinjaunya ikut ditampilkan, ditandai jelas sebagai contoh.
+        */}
+        <div className="mx-auto max-w-lg px-4 text-center">
+          <Baby size={44} className="mx-auto text-secondary/40" aria-hidden />
+          <h1 className="mt-4 font-heading text-2xl font-extrabold text-secondary">{dict.development.noChildrenTitle}</h1>
+          <p className="mt-2 text-sm leading-6 text-muted">{dict.development.noChildrenSub}</p>
+          <Link href="/profile" className="mt-6 inline-block rounded-2xl bg-primary px-6 py-3 text-sm font-bold text-white transition hover:bg-primary-deep">{dict.development.addChildCta}</Link>
+        </div>
+        <DevelopmentPreview
+          t={{
+            kicker: dict.development.previewKicker,
+            title: dict.development.previewTitle,
+            sub: dict.development.previewSub,
+            badge: dict.development.previewBadge,
+            childName: dict.development.previewChildName,
+            childAge: dict.development.previewChildAge,
+            childHint: dict.development.previewChildHint,
+            progress: dict.development.previewProgress,
+            progressValue: dict.development.previewProgressValue,
+            progressNote: dict.development.previewProgressNote,
+            sampleNote: dict.development.previewSampleNote,
+            stepsTitle: dict.development.previewStepsTitle,
+            steps: [
+              dict.development.previewStep1,
+              dict.development.previewStep2,
+              dict.development.previewStep3,
+            ],
+            lockedNote: dict.development.previewLockedNote,
+          }}
+        />
       </div>
     );
   }
