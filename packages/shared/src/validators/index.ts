@@ -25,6 +25,14 @@ export const forgotPasswordSchema = z.object({
   email: z.string().email('Format email tidak valid'),
 });
 
+// Token reset datang dari tautan di email. Panjangnya tetap (32 byte acak
+// dalam hex = 64 karakter); batas atas menjaga agar body request tidak bisa
+// dipakai mengirim string raksasa.
+export const resetPasswordSchema = z.object({
+  token: z.string().min(32, 'Tautan reset tidak valid').max(200),
+  password: z.string().min(8, 'Password minimal 8 karakter').max(72),
+});
+
 export const updateProfileSchema = z.object({
   fullName: z.string().min(2).max(100).optional(),
   phone: z.string().max(30).nullish(),

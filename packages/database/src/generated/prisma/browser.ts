@@ -142,3 +142,12 @@ export type ContentView = Prisma.ContentViewModel
  * 
  */
 export type ProductClick = Prisma.ProductClickModel
+/**
+ * Model PasswordResetToken
+ * Token reset password sekali pakai.
+ * 
+ * Yang disimpan adalah HASH token, bukan token aslinya: kalau database bocor,
+ * hash itu tidak bisa dipakai untuk mengambil alih akun. Token asli hanya ada
+ * di tautan yang dikirim lewat email, dan barisnya dihapus begitu dipakai.
+ */
+export type PasswordResetToken = Prisma.PasswordResetTokenModel
