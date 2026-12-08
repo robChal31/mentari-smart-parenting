@@ -468,6 +468,7 @@ const en: Dictionary = {
     exportCsv: "Download CSV",
     exportRange: "Date range",
     exportRangeHint: "Leave empty for all time. Dates limit activity (views/clicks), not the content list itself.",
+    exportUsersHint: "Leave empty for all users. Dates here mean the account registration date.",
     exportFrom: "From",
     exportTo: "To",
     exportInvalidRange: "The \"from\" date must be before \"to\".",
@@ -670,6 +671,7 @@ const en: Dictionary = {
     paginationRange: "Showing {first}–{last} of {total}",
     prevPage: "Previous",
     nextPage: "Next",
+    usersCount: "{count} users",
     noUsers: "No users yet.",
   },
   static: {

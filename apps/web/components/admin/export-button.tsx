@@ -18,7 +18,7 @@ import { useDictionary } from "@/components/i18n-provider";
  * hampir selalu salah ketik, bukan niat.
  */
 
-export type ExportKind = "contents" | "products" | "insight";
+export type ExportKind = "contents" | "products" | "insight" | "users";
 
 export function ExportButton({ kind }: { kind: ExportKind }) {
   const dict = useDictionary();
@@ -137,7 +137,9 @@ export function ExportButton({ kind }: { kind: ExportKind }) {
           <p className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted">
             <CalendarRange size={12} aria-hidden /> {t.exportRange}
           </p>
-          <p className="mt-1 text-[11px] leading-5 text-muted">{t.exportRangeHint}</p>
+          <p className="mt-1 text-[11px] leading-5 text-muted">
+            {kind === "users" ? t.exportUsersHint : t.exportRangeHint}
+          </p>
 
           <div className="mt-3 grid grid-cols-2 gap-2">
             <label className="text-[11px] font-bold text-muted">
