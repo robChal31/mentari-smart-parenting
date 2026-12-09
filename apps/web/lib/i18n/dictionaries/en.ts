@@ -749,7 +749,7 @@ const en: Dictionary = {
       { q: "What is a Learning Path?", a: "A sequence of content ordered around a big theme — such as First 6 Months of Weaning or Preparing Your Child for Primary School. Work through the modules one by one and track your progress." },
       { q: "How do streaks and points work?", a: "Every daily login adds to your streak and awards 5 points. 7- and 30-day streaks earn special badges. Reading content, saving bookmarks and discussing in the community also earn points." },
       { q: "Is my child's data safe?", a: "Child data is only used to personalise content and recommendations in your account. We do not sell data. See the Privacy Policy for details." },
-      { q: "I found incorrect information. What now?", a: "Email halo@mentari.id with the subject 'Content Correction' and the article title. Our team will review it within 2 working days." },
+      { q: "I found incorrect information. What now?", a: "Email halo@mentarismartparent.com with the subject 'Content Correction' and the article title. Our team will review it within 2 working days." },
     ],
   },
   privacy: {
@@ -762,7 +762,7 @@ const en: Dictionary = {
       { heading: "Children's Data", body: "Child data is visible only to the account holder. We do not build advertising profiles of children and never share child data with advertisers. You may delete a child profile at any time from the Profile page." },
       { heading: "Cookies & Local Storage", body: "We use localStorage for login sessions and learning-path progress. There are no third-party tracking cookies. YouTube video embeds may set YouTube cookies once you play a video." },
       { heading: "Security", body: "Passwords are hashed with bcrypt. Production connections are always HTTPS. Internal access is role-based (ADMIN/EDITOR) with audit logs." },
-      { heading: "Your Rights", body: "You have the right to access, correct, or delete all of your data (including your account) at any time. Email hak@mentari.id and we will process it within 14 working days." },
+      { heading: "Your Rights", body: "You have the right to access, correct, or delete all of your data (including your account) at any time. Email halo@mentarismartparent.com and we will process it within 14 working days." },
       { heading: "Policy Changes", body: "Material changes will be announced on the site and/or by email at least 14 days in advance. This version applies from 1 November 2026." },
     ],
   },
@@ -778,7 +778,7 @@ const en: Dictionary = {
       { heading: "Products & Affiliation", body: "Mentari Group product recommendations are editorial and labelled. Purchases are made on Mentari Group properties; transactions are governed by Mentari Group's terms. We may receive an affiliate commission without changing your price." },
       { heading: "Intellectual Property", body: "All content (text, illustration, curriculum) belongs to Mentari Smart Parent/Mentari Group. You may share with attribution; you may not reprint it for commercial purposes without written permission." },
       { heading: "Limitation of Liability", body: "The service is provided 'as is'. We are not responsible for medical/parenting decisions made solely on the basis of the content, nor for service interruptions beyond our control." },
-      { heading: "Changes & Contact", body: "These terms may be updated with on-site announcements. Questions: halo@mentari.id. Version 1.1 applies from 1 November 2026." },
+      { heading: "Changes & Contact", body: "These terms may be updated with on-site announcements. Questions: halo@mentarismartparent.com. Version 1.1 applies from 1 November 2026." },
     ],
   },
 };

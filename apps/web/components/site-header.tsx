@@ -245,7 +245,12 @@ export function SiteHeader() {
                 </>
               ) : (
                 <>
-                  <Link href="/login" onClick={() => setMenuOpen(false)} className="flex flex-1 items-center justify-center rounded-2xl border border-secondary px-4 py-3 text-sm font-bold text-secondary">
+                  {/* Panel mobile berlatar hijau tua (bg-secondary), jadi tombol
+                      bergaris ini harus memakai warna terang. Sebelumnya
+                      border/text secondary — hijau tua di atas hijau tua —
+                      sehingga tombol Masuk nyaris tak terlihat. Gayanya kini
+                      disamakan dengan tombol Masuk di navbar desktop. */}
+                  <Link href="/login" onClick={() => setMenuOpen(false)} className="flex flex-1 items-center justify-center rounded-2xl border border-white/40 px-4 py-3 text-sm font-bold text-cream transition hover:border-white/70 hover:bg-white/10">
                     {dict.nav.login}
                   </Link>
                   <Link href="/register" onClick={() => setMenuOpen(false)} className="flex flex-1 items-center justify-center rounded-2xl bg-primary px-4 py-3 text-sm font-bold text-white">

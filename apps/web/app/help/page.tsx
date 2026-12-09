@@ -35,7 +35,7 @@ export default function HelpPage() {
       </div>
 
       <p className="mt-6 flex flex-wrap items-center gap-2 rounded-2xl bg-cream px-5 py-4 text-xs text-muted">
-        <Mail size={14} aria-hidden /> {dict.help.contactNote} <a href="mailto:halo@mentari.id" className="font-bold text-secondary hover:underline">halo@mentari.id</a> · {dict.help.contactOr} <Link href="/community" className="font-bold text-primary hover:underline">{dict.help.communityLink}</Link>
+        <Mail size={14} aria-hidden /> {dict.help.contactNote} <a href="mailto:halo@mentarismartparent.com" className="font-bold text-secondary hover:underline">halo@mentarismartparent.com</a> · {dict.help.contactOr} <Link href="/community" className="font-bold text-primary hover:underline">{dict.help.communityLink}</Link>
       </p>
     </div>
   );

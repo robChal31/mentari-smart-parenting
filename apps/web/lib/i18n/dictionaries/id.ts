@@ -750,7 +750,7 @@ const id = {
       { q: "Apa itu Learning Path?", a: "Rangkaian konten urut sesuai tema besar — misalnya MPASI 6 Bulan Pertama atau Persiapan Anak Masuk SD. Selesaikan modul-modulnya satu per satu dan tandai progresnya." },
       { q: "Bagaimana cara kerja streak dan poin?", a: "Setiap login harian menambah streak kamu dan memberi 5 poin. Streak 7 dan 30 hari memberi badge khusus. Membaca konten, menyimpan bookmark, dan berdiskusi di komunitas juga memberi poin." },
       { q: "Apakah data anak saya aman?", a: "Data anak hanya dipakai untuk mempersonalisasi konten dan rekomendasi di akunmu. Kami tidak menjual data. Lihat Kebijakan Privasi untuk detail." },
-      { q: "Saya menemukan kesalahan informasi. Harus bagaimana?", a: "Kirim email ke halo@mentari.id dengan subjek 'Koreksi Konten' beserta judul artikelnya. Tim kami akan meninjau dalam 2 hari kerja." },
+      { q: "Saya menemukan kesalahan informasi. Harus bagaimana?", a: "Kirim email ke halo@mentarismartparent.com dengan subjek 'Koreksi Konten' beserta judul artikelnya. Tim kami akan meninjau dalam 2 hari kerja." },
     ],
   },
   privacy: {
@@ -763,7 +763,7 @@ const id = {
       { heading: "Data Anak", body: "Data anak hanya terlihat oleh pemilik akun. Kami tidak membuat profil periklanan anak dan tidak membagikan data anak ke pengiklan. Anda dapat menghapus profil anak kapan pun dari halaman Profil." },
       { heading: "Cookie & Penyimpanan Lokal", body: "Kami memakai localStorage untuk sesi login dan progres learning path. Tidak ada cookie pelacakan pihak ketiga. Embed video YouTube dapat memasang cookie milik YouTube setelah Anda memutar video." },
       { heading: "Keamanan", body: "Password di-hash dengan bcrypt. Koneksi production selalu HTTPS. Akses internal dibatasi berbasis peran (ADMIN/EDITOR) dengan audit log." },
-      { heading: "Hak Anda", body: "Anda berhak mengakses, mengoreksi, atau menghapus seluruh data Anda (termasuk akun) kapan pun. Email hak@mentari.id dan kami proses maksimal 14 hari kerja." },
+      { heading: "Hak Anda", body: "Anda berhak mengakses, mengoreksi, atau menghapus seluruh data Anda (termasuk akun) kapan pun. Email halo@mentarismartparent.com dan kami proses maksimal 14 hari kerja." },
       { heading: "Perubahan Kebijakan", body: "Perubahan material akan diumumkan di situs dan/atau via email minimal 14 hari sebelum berlaku. Versi ini berlaku sejak 1 November 2026." },
     ],
   },
@@ -779,7 +779,7 @@ const id = {
       { heading: "Produk & Afiliasi", body: "Rekomendasi produk Mentari Group bersifat editorial dan diberi label. Pembelian dilakukan di properti Mentari Group; transaksi tunduk pada syarat Mentari Group. Kami dapat menerima komisi affiliate tanpa mengubah harga Anda." },
       { heading: "Kekayaan Intelektual", body: "Seluruh konten (teks, ilustrasi, kurikulum) adalah milik Mentari Smart Parent/Mentari Group. Boleh dibagikan dengan atribusi; tidak boleh dicetak ulang untuk tujuan komersial tanpa izin tertulis." },
       { heading: "Batas Tanggung Jawab", body: "Layanan disediakan 'sebagaimana adanya'. Kami tidak bertanggung jawab atas keputusan medis/pengasuhan yang diambil semata berdasarkan konten, maupun gangguan layanan di luar kendali kami." },
-      { heading: "Perubahan & Kontak", body: "Syarat ini dapat diperbarui dengan pengumuman di situs. Pertanyaan: halo@mentari.id. Versi 1.1 berlaku 1 November 2026." },
+      { heading: "Perubahan & Kontak", body: "Syarat ini dapat diperbarui dengan pengumuman di situs. Pertanyaan: halo@mentarismartparent.com. Versi 1.1 berlaku 1 November 2026." },
     ],
   },
 };
