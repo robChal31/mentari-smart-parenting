@@ -465,6 +465,13 @@ const en: Dictionary = {
     insightViews: "Views (14 days)",
     insightClicks: "Product clicks (30 days)",
     insightAvg: "Average per day",
+    // Satisfaction rating (rating pop-up)
+    ratingTitle: "User Ratings",
+    ratingSub: "Average of {count} respondents via the rating pop-up.",
+    ratingUsefulness: "Avg. usefulness",
+    ratingSatisfaction: "Avg. satisfaction",
+    ratingRespondents: "Respondents",
+    ratingEmpty: "No respondents yet.",
     exportCsv: "Download CSV",
     exportRange: "Date range",
     exportRangeHint: "Leave empty for all time. Dates limit activity (views/clicks), not the content list itself.",
@@ -780,6 +787,23 @@ const en: Dictionary = {
       { heading: "Limitation of Liability", body: "The service is provided 'as is'. We are not responsible for medical/parenting decisions made solely on the basis of the content, nor for service interruptions beyond our control." },
       { heading: "Changes & Contact", body: "These terms may be updated with on-site announcements. Questions: halo@mentarismartparent.com. Version 1.1 applies from 1 November 2026." },
     ],
+  },
+  // Satisfaction rating pop-up ("How Was Your Experience?").
+  rating: {
+    title: "How Was Your Experience?",
+    subtitle: "Help us improve your experience at Mentari Smart Parent by leaving a rating below.",
+    q1pre: "How ",
+    q1hi: "useful",
+    q1post: " is Mentari Smart Parent for you?",
+    q2pre: "How ",
+    q2hi: "satisfied",
+    q2post: " are you with Mentari Smart Parent?",
+    submit: "Submit Rating",
+    submitting: "Sending…",
+    thanksTitle: "Thank you!",
+    thanksBody: "Your rating helps us get better.",
+    closeAria: "Close rating pop-up",
+    starAria: "Rate {n} out of 5",
   },
 };
 

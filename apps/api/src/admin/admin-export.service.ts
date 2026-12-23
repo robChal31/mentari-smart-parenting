@@ -286,6 +286,7 @@ export class AdminExportService {
       include: {
         _count: { select: { children: true, bookmarks: true, contentViews: true, productClicks: true } },
         gamificationProfile: { select: { totalPoints: true, level: true, currentStreak: true } },
+        rating: { select: { usefulness: true, satisfaction: true } },
       },
       orderBy: { createdAt: 'desc' },
       take: EXPORT_ROW_LIMIT + 1,
@@ -309,6 +310,10 @@ export class AdminExportService {
       { header: 'Poin', value: (u) => u.gamificationProfile?.totalPoints ?? 0 },
       { header: 'Level', value: (u) => u.gamificationProfile?.level ?? 1 },
       { header: 'Streak', value: (u) => u.gamificationProfile?.currentStreak ?? 0 },
+      // Rating pengalaman (pop-up rating). Kosong bila belum mengisi — jangan
+      // ditulis 0, karena 0 bukan angka yang valid untuk skala 1–5.
+      { header: 'Rating bermanfaat', value: (u) => u.rating?.usefulness ?? '' },
+      { header: 'Rating puas', value: (u) => u.rating?.satisfaction ?? '' },
     ];
 
     return {

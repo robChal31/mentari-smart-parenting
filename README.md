@@ -35,7 +35,7 @@ Prasyarat: **Node ≥ 20** dan **pnpm 9**.
 ```bash
 pnpm install        # install seluruh workspace
 pnpm db:check       # pastikan klien Prisma cocok dengan .env (harus "postgres ✅ match")
-pnpm db:push        # buat 25 tabel di PostgreSQL (satu transaksi)
+pnpm db:push        # buat 27 tabel di PostgreSQL (satu transaksi)
 pnpm db:seed        # isi data esensial (kategori, age group, akun staf)
 pnpm dev            # web http://localhost:3001 · api http://127.0.0.1:3001/api/v1
                     # (first build @mentari/shared & @mentari/database otomatis)
@@ -65,9 +65,14 @@ Atau per app: `pnpm dev:web` / `pnpm dev:api`.
   menipu. Batas 20.000 baris per file; header `X-Export-Truncated` menandai file yang dipotong.
 - **Laporan pengguna (admin)** — tab **Pengguna** punya tombol Unduh CSV sendiri, khusus `ADMIN`
   (EDITOR tidak melihat tabnya dan endpoint menolak 403). Satu baris per akun: peran, status,
-  tanggal daftar, terakhir masuk, jumlah anak/bookmark, konten dibaca, klik produk, poin/level/streak.
-  Rentang tanggal di sini berarti **tanggal pendaftaran** — bukan aktivitas, karena itu sudah
-  dijawab laporan harian.
+  tanggal daftar, terakhir masuk, jumlah anak/bookmark, konten dibaca, klik produk, poin/level/streak,
+  serta **rating pengalaman** (bermanfaat/puas, kosong bila belum mengisi). Rentang tanggal di sini
+  berarti **tanggal pendaftaran** — bukan aktivitas, karena itu sudah dijawab laporan harian.
+- **Rating pengalaman (pop-up)** — pop-up "Bagaimana Pengalaman Anda?" dengan dua pertanyaan
+  bintang 1–5 (bermanfaat & puas). Hanya muncul untuk akun peran **USER** yang login, ±1 menit
+  setelah masuk situs. Sekali diisi tidak muncul lagi; ditutup tanpa mengisi → snooze 7 hari.
+  Hasilnya: rata-rata + jumlah responden di tab Ringkasan admin, dan kolom rating di ekspor CSV
+  pengguna. **Butuh `pnpm db:push`** (tabel `user_ratings` baru).
 
 ## Production deployment
 
@@ -177,7 +182,7 @@ perintah di bawah memakai `schema.postgres.prisma` dan membaca `DATABASE_URL` da
 | Perintah | Fungsi |
 |---|---|
 | `pnpm db:check` | bandingkan URL vs provider klien Prisma yang ter-generate (tanpa mengubah apa pun) |
-| `pnpm db:push` | **buat skema di PostgreSQL** — 25 tabel, satu transaksi; idempotent, aman diulang |
+| `pnpm db:push` | **buat skema di PostgreSQL** — 27 tabel, satu transaksi; idempotent, aman diulang |
 | `pnpm db:seed` | wipe & re-seed **data esensial** (6 age group, 29 kategori, 1 author, 2 akun staf) |
 | `node scripts/seed.mjs` | sama, tapi dari **artefak deploy** — tanpa repo, pnpm, atau tsx (dipakai di VPS) |
 | `pnpm db:reset` | hapus skema lalu buat ulang (`db:push --force`) |
@@ -242,6 +247,7 @@ Rate-limit-friendly, validasi Zod di boundary (`@mentari/shared`), RBAC via `@Ro
 | Komunitas | `GET/POST /community/threads`, `GET /community/threads/:id`, `POST /community/threads/:id/comments`, `POST /community/threads/:id/like` |
 | Gamifikasi | `GET /gamification/me`, `GET /gamification/badges` |
 | Analytics | `POST /analytics/product-clicks` (public) |
+| Rating | `GET /ratings/me` (status rating akun), `POST /ratings` (simpan 1–5; satu baris per user) |
 | Upload (`ADMIN`/`EDITOR`) | `POST /uploads?kind=image\|any&subdir=content\|product\|learning-path\|author\|child` (multipart field `file`), `DELETE /uploads?url=…`, `GET /uploads/rules`, `GET /uploads/usage` |
 | Admin (`ADMIN`/`EDITOR`) | `GET /admin/overview`, CRUD `/admin/contents` · `/admin/products` · `/admin/categories`, `DELETE /admin/products/:id` (soft-delete) + `PATCH /admin/products/:id/restore`, `GET /admin/users` + `PATCH /admin/users/:id/role` (ADMIN), content↔product mappings, ekspor CSV `GET /admin/export/{contents,products,insight}?from&to`, `GET /admin/export/users?from&to` (ADMIN saja) |
 

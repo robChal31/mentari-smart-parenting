@@ -46,6 +46,7 @@ model User {
   communityComments CommunityComment[]
   gamificationProfile GamificationProfile?
   passwordResetTokens PasswordResetToken[]
+  rating              UserRating?
 
   @@map("users")
 }
@@ -544,6 +545,29 @@ model ProductClick {
 
   @@index([productId, createdAt])
   @@map("product_clicks")
+}
+
+// ============================================
+// SATISFACTION RATING
+// ============================================
+
+/// Rating pengalaman pengguna, satu baris per akun.
+///
+/// Dikumpulkan lewat pop-up rating (hanya peran USER, setelah ±1 menit di
+/// situs). `usefulness` = "seberapa bermanfaat", `satisfaction` = "seberapa
+/// puas", keduanya skala 1–5. Pop-up tidak muncul lagi setelah baris ini ada,
+/// jadi cukup satu baris per user — upsert, bukan create.
+model UserRating {
+  id           String   @id @default(uuid())
+  userId       String   @unique @map("user_id")
+  usefulness   Int
+  satisfaction Int
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_ratings")
 }
 
 /// Token reset password sekali pakai.

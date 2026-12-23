@@ -464,6 +464,13 @@ const id = {
     insightViews: "Kunjungan (14 hari)",
     insightClicks: "Klik produk (30 hari)",
     insightAvg: "Rata-rata per hari",
+    // Rating pengalaman (pop-up rating)
+    ratingTitle: "Rating Pengguna",
+    ratingSub: "Rata-rata dari {count} responden lewat pop-up rating.",
+    ratingUsefulness: "Rata-rata bermanfaat",
+    ratingSatisfaction: "Rata-rata puas",
+    ratingRespondents: "Responden",
+    ratingEmpty: "Belum ada responden.",
     exportCsv: "Unduh CSV",
     exportRange: "Rentang tanggal",
     exportRangeHint: "Kosongkan untuk semua waktu. Tanggal membatasi aktivitas (kunjungan/klik), bukan daftar kontennya.",
@@ -781,6 +788,23 @@ const id = {
       { heading: "Batas Tanggung Jawab", body: "Layanan disediakan 'sebagaimana adanya'. Kami tidak bertanggung jawab atas keputusan medis/pengasuhan yang diambil semata berdasarkan konten, maupun gangguan layanan di luar kendali kami." },
       { heading: "Perubahan & Kontak", body: "Syarat ini dapat diperbarui dengan pengumuman di situs. Pertanyaan: halo@mentarismartparent.com. Versi 1.1 berlaku 1 November 2026." },
     ],
+  },
+  // Pop-up rating pengalaman ("Bagaimana Pengalaman Anda?").
+  rating: {
+    title: "Bagaimana Pengalaman Anda?",
+    subtitle: "Bantu kami meningkatkan pengalaman Anda di Mentari Smart Parent dengan memberikan rating berikut.",
+    q1pre: "Seberapa ",
+    q1hi: "bermanfaat",
+    q1post: " Mentari Smart Parent bagi Anda?",
+    q2pre: "Seberapa ",
+    q2hi: "puas",
+    q2post: " Anda menggunakan Mentari Smart Parent?",
+    submit: "Kirim Rating",
+    submitting: "Mengirim…",
+    thanksTitle: "Terima kasih!",
+    thanksBody: "Rating Anda membantu kami menjadi lebih baik.",
+    closeAria: "Tutup pop-up rating",
+    starAria: "Beri rating {n} dari 5",
   },
 };
 

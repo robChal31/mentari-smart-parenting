@@ -76,6 +76,7 @@ export const ModelName = {
   UserBadge: 'UserBadge',
   ContentView: 'ContentView',
   ProductClick: 'ProductClick',
+  UserRating: 'UserRating',
   PasswordResetToken: 'PasswordResetToken'
 } as const
 
@@ -440,6 +441,18 @@ export const ProductClickScalarFieldEnum = {
 } as const
 
 export type ProductClickScalarFieldEnum = (typeof ProductClickScalarFieldEnum)[keyof typeof ProductClickScalarFieldEnum]
+
+
+export const UserRatingScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  usefulness: 'usefulness',
+  satisfaction: 'satisfaction',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserRatingScalarFieldEnum = (typeof UserRatingScalarFieldEnum)[keyof typeof UserRatingScalarFieldEnum]
 
 
 export const PasswordResetTokenScalarFieldEnum = {
