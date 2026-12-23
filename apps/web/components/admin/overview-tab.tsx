@@ -3,12 +3,13 @@
 import { useCallback, useEffect, useState } from "react";
 import { AdminErrorBanner } from "@/components/admin/admin-error";
 import {
-  BookOpenText, Boxes, CheckCircle2, Eye, MousePointerClick, Users,
+  BookOpenText, Boxes, CheckCircle2, Eye, MousePointerClick, Star, Users,
 } from "lucide-react";
 import { useDictionary, useLocale } from "@/components/i18n-provider";
 import { ExportButton } from "@/components/admin/export-button";
 import { apiData } from "@/lib/client-api";
 import { formatViews, formatDate } from "@/lib/format";
+import { format } from "@/lib/i18n/format";
 import type { ContentSummaryDto } from "@mentari/shared";
 
 interface Overview {
@@ -20,6 +21,12 @@ interface Overview {
   viewsByDay: Array<{ date: string; views: number }>;
   topContents: ContentSummaryDto[];
   topProducts: Array<{ productId: string; name: string; slug: string; clicks: number }>;
+  // Rata-rata rating pengalaman (pop-up rating). null = belum ada responden.
+  ratings: {
+    respondents: number;
+    avgUsefulness: number | null;
+    avgSatisfaction: number | null;
+  };
 }
 
 export function OverviewTab() {
@@ -66,7 +73,7 @@ export function OverviewTab() {
     );
   }
 
-  const { stats, viewsByDay, topContents, topProducts } = data;
+  const { stats, viewsByDay, topContents, topProducts, ratings } = data;
   const maxViews = Math.max(...viewsByDay.map((d) => d.views), 1);
   // Ringkasan 14 hari terakhir dari data yang sudah ada — tidak perlu
   // endpoint baru, cukup dijumlahkan di klien.
@@ -120,6 +127,38 @@ export function OverviewTab() {
               <p className="mt-0.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-muted">{item.label}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Rating pengalaman dari pop-up rating: dua pertanyaan, skala 1–5.
+          Angka rata-rata dibulatkan 1 desimal di server; "—" berarti belum
+          ada responden (jangan tampilkan 0 — 0 bukan skor yang valid). */}
+      <section className="surface p-6" aria-label={dict.admin.ratingTitle}>
+        <h2 className="font-heading text-sm font-extrabold text-secondary">{dict.admin.ratingTitle}</h2>
+        <p className="mt-1 text-xs text-muted">
+          {ratings.respondents > 0
+            ? format(dict.admin.ratingSub, { count: ratings.respondents })
+            : dict.admin.ratingEmpty}
+        </p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          {[
+            { label: dict.admin.ratingUsefulness, value: ratings.avgUsefulness, tone: "text-primary" },
+            { label: dict.admin.ratingSatisfaction, value: ratings.avgSatisfaction, tone: "text-secondary" },
+          ].map((item) => (
+            <div key={item.label} className="rounded-2xl border border-sand bg-cream/40 px-4 py-3">
+              <p className={`inline-flex items-center gap-1.5 font-heading text-xl font-extrabold ${item.tone}`}>
+                <Star size={15} className="fill-current" aria-hidden />
+                {item.value != null
+                  ? new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(item.value)
+                  : "—"}
+              </p>
+              <p className="mt-0.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-muted">{item.label}</p>
+            </div>
+          ))}
+          <div className="rounded-2xl border border-sand bg-cream/40 px-4 py-3">
+            <p className="font-heading text-xl font-extrabold text-accent-deep">{ratings.respondents}</p>
+            <p className="mt-0.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-muted">{dict.admin.ratingRespondents}</p>
+          </div>
         </div>
       </section>
 

@@ -216,6 +216,16 @@ export const toggleMilestoneSchema = z.object({
 });
 export type ToggleMilestoneInput = z.infer<typeof toggleMilestoneSchema>;
 
+// ---------- Satisfaction rating (pop-up rating pengalaman) ----------
+// Skala 1–5 untuk dua pertanyaan: "seberapa bermanfaat" (usefulness) dan
+// "seberapa puas" (satisfaction). Keduanya wajib — pop-up hanya mengirim
+// setelah kedua bintang diisi.
+export const ratingSchema = z.object({
+  usefulness: z.number().int().min(1).max(5),
+  satisfaction: z.number().int().min(1).max(5),
+});
+export type RatingInput = z.infer<typeof ratingSchema>;
+
 // ---------- Pagination / listing ----------
 export const paginationSchema = z.object({
   page: z.coerce.number().int().min(1).default(1),

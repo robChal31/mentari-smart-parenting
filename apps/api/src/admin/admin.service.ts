@@ -53,6 +53,7 @@ export class AdminService {
     const [
       totalUsers, totalContents, publishedContents, totalProducts, activeProducts,
       totalChildren, views30d, clicks30d, viewsRecent, topContents, topClickRows,
+      ratingAgg,
     ] = await Promise.all([
       prisma.user.count(),
       prisma.content.count(),
@@ -70,6 +71,7 @@ export class AdminService {
         take: 5,
       }),
       prisma.productClick.groupBy({ by: ['productId'], _count: { productId: true }, orderBy: { _count: { productId: 'desc' } }, take: 5 }),
+      prisma.userRating.aggregate({ _avg: { usefulness: true, satisfaction: true }, _count: { _all: true } }),
     ]);
 
     const clickProducts = topClickRows.length
@@ -92,6 +94,14 @@ export class AdminService {
       stats: {
         totalUsers, totalContents, publishedContents, totalProducts, activeProducts,
         totalChildren, views30d, clicks30d,
+      },
+      // Rata-rata rating pengalaman dari pop-up rating. Dibulatkan 1 angka
+      // di server supaya tampilan admin konsisten, dan null ketika belum ada
+      // responden (bukan 0 — 0 berarti rating terburuk).
+      ratings: {
+        respondents: ratingAgg._count._all,
+        avgUsefulness: ratingAgg._avg.usefulness != null ? Math.round(ratingAgg._avg.usefulness * 10) / 10 : null,
+        avgSatisfaction: ratingAgg._avg.satisfaction != null ? Math.round(ratingAgg._avg.satisfaction * 10) / 10 : null,
       },
       viewsByDay: [...buckets.entries()].map(([date, views]) => ({ date, views })),
       topContents: topContents.map(serializeContentSummary),

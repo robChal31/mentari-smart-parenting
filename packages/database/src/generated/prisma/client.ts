@@ -167,6 +167,16 @@ export type ContentView = Prisma.ContentViewModel
  */
 export type ProductClick = Prisma.ProductClickModel
 /**
+ * Model UserRating
+ * Rating pengalaman pengguna, satu baris per akun.
+ * 
+ * Dikumpulkan lewat pop-up rating (hanya peran USER, setelah ±1 menit di
+ * situs). `usefulness` = "seberapa bermanfaat", `satisfaction` = "seberapa
+ * puas", keduanya skala 1–5. Pop-up tidak muncul lagi setelah baris ini ada,
+ * jadi cukup satu baris per user — upsert, bukan create.
+ */
+export type UserRating = Prisma.UserRatingModel
+/**
  * Model PasswordResetToken
  * Token reset password sekali pakai.
  * 

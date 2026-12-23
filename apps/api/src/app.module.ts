@@ -16,6 +16,7 @@ import { SearchModule } from './search/search.module';
 import { LearningPathsModule } from './learning-paths/learning-paths.module';
 import { CommunityModule } from './community/community.module';
 import { GamificationModule } from './gamification/gamification.module';
+import { RatingsModule } from './ratings/ratings.module';
 import { AnalyticsModule } from './analytics/analytics.module';
 import { AdminModule } from './admin/admin.module';
 import { UploadsModule } from './uploads/uploads.module';
@@ -36,6 +37,7 @@ import { UploadsModule } from './uploads/uploads.module';
     LearningPathsModule,
     CommunityModule,
     GamificationModule,
+    RatingsModule,
     AnalyticsModule,
     AdminModule,
     UploadsModule,

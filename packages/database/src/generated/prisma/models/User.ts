@@ -246,6 +246,7 @@ export type UserWhereInput = {
   communityComments?: Prisma.CommunityCommentListRelationFilter
   gamificationProfile?: Prisma.XOR<Prisma.GamificationProfileNullableScalarRelationFilter, Prisma.GamificationProfileWhereInput> | null
   passwordResetTokens?: Prisma.PasswordResetTokenListRelationFilter
+  rating?: Prisma.XOR<Prisma.UserRatingNullableScalarRelationFilter, Prisma.UserRatingWhereInput> | null
 }
 
 export type UserOrderByWithRelationInput = {
@@ -269,6 +270,7 @@ export type UserOrderByWithRelationInput = {
   communityComments?: Prisma.CommunityCommentOrderByRelationAggregateInput
   gamificationProfile?: Prisma.GamificationProfileOrderByWithRelationInput
   passwordResetTokens?: Prisma.PasswordResetTokenOrderByRelationAggregateInput
+  rating?: Prisma.UserRatingOrderByWithRelationInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -295,6 +297,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   communityComments?: Prisma.CommunityCommentListRelationFilter
   gamificationProfile?: Prisma.XOR<Prisma.GamificationProfileNullableScalarRelationFilter, Prisma.GamificationProfileWhereInput> | null
   passwordResetTokens?: Prisma.PasswordResetTokenListRelationFilter
+  rating?: Prisma.XOR<Prisma.UserRatingNullableScalarRelationFilter, Prisma.UserRatingWhereInput> | null
 }, "id" | "supabaseId" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -354,6 +357,7 @@ export type UserCreateInput = {
   communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutUserInput
   gamificationProfile?: Prisma.GamificationProfileCreateNestedOneWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  rating?: Prisma.UserRatingCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -377,6 +381,7 @@ export type UserUncheckedCreateInput = {
   communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutUserInput
   gamificationProfile?: Prisma.GamificationProfileUncheckedCreateNestedOneWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  rating?: Prisma.UserRatingUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -400,6 +405,7 @@ export type UserUpdateInput = {
   communityComments?: Prisma.CommunityCommentUpdateManyWithoutUserNestedInput
   gamificationProfile?: Prisma.GamificationProfileUpdateOneWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  rating?: Prisma.UserRatingUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -423,6 +429,7 @@ export type UserUncheckedUpdateInput = {
   communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutUserNestedInput
   gamificationProfile?: Prisma.GamificationProfileUncheckedUpdateOneWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  rating?: Prisma.UserRatingUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -651,6 +658,20 @@ export type UserUpdateOneWithoutProductClicksNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutProductClicksInput, Prisma.UserUpdateWithoutProductClicksInput>, Prisma.UserUncheckedUpdateWithoutProductClicksInput>
 }
 
+export type UserCreateNestedOneWithoutRatingInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRatingInput, Prisma.UserUncheckedCreateWithoutRatingInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRatingInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutRatingNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRatingInput, Prisma.UserUncheckedCreateWithoutRatingInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRatingInput
+  upsert?: Prisma.UserUpsertWithoutRatingInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRatingInput, Prisma.UserUpdateWithoutRatingInput>, Prisma.UserUncheckedUpdateWithoutRatingInput>
+}
+
 export type UserCreateNestedOneWithoutPasswordResetTokensInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutPasswordResetTokensInput, Prisma.UserUncheckedCreateWithoutPasswordResetTokensInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutPasswordResetTokensInput
@@ -685,6 +706,7 @@ export type UserCreateWithoutChildrenInput = {
   communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutUserInput
   gamificationProfile?: Prisma.GamificationProfileCreateNestedOneWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  rating?: Prisma.UserRatingCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutChildrenInput = {
@@ -707,6 +729,7 @@ export type UserUncheckedCreateWithoutChildrenInput = {
   communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutUserInput
   gamificationProfile?: Prisma.GamificationProfileUncheckedCreateNestedOneWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  rating?: Prisma.UserRatingUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutChildrenInput = {
@@ -745,6 +768,7 @@ export type UserUpdateWithoutChildrenInput = {
   communityComments?: Prisma.CommunityCommentUpdateManyWithoutUserNestedInput
   gamificationProfile?: Prisma.GamificationProfileUpdateOneWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  rating?: Prisma.UserRatingUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutChildrenInput = {
@@ -767,6 +791,7 @@ export type UserUncheckedUpdateWithoutChildrenInput = {
   communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutUserNestedInput
   gamificationProfile?: Prisma.GamificationProfileUncheckedUpdateOneWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  rating?: Prisma.UserRatingUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutBookmarksInput = {
@@ -789,6 +814,7 @@ export type UserCreateWithoutBookmarksInput = {
   communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutUserInput
   gamificationProfile?: Prisma.GamificationProfileCreateNestedOneWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  rating?: Prisma.UserRatingCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutBookmarksInput = {
@@ -811,6 +837,7 @@ export type UserUncheckedCreateWithoutBookmarksInput = {
   communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutUserInput
   gamificationProfile?: Prisma.GamificationProfileUncheckedCreateNestedOneWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  rating?: Prisma.UserRatingUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutBookmarksInput = {
@@ -849,6 +876,7 @@ export type UserUpdateWithoutBookmarksInput = {
   communityComments?: Prisma.CommunityCommentUpdateManyWithoutUserNestedInput
   gamificationProfile?: Prisma.GamificationProfileUpdateOneWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  rating?: Prisma.UserRatingUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBookmarksInput = {
@@ -871,6 +899,7 @@ export type UserUncheckedUpdateWithoutBookmarksInput = {
   communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutUserNestedInput
   gamificationProfile?: Prisma.GamificationProfileUncheckedUpdateOneWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  rating?: Prisma.UserRatingUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCommunityThreadsInput = {
@@ -893,6 +922,7 @@ export type UserCreateWithoutCommunityThreadsInput = {
   communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutUserInput
   gamificationProfile?: Prisma.GamificationProfileCreateNestedOneWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  rating?: Prisma.UserRatingCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCommunityThreadsInput = {
@@ -915,6 +945,7 @@ export type UserUncheckedCreateWithoutCommunityThreadsInput = {
   communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutUserInput
   gamificationProfile?: Prisma.GamificationProfileUncheckedCreateNestedOneWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  rating?: Prisma.UserRatingUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCommunityThreadsInput = {
@@ -953,6 +984,7 @@ export type UserUpdateWithoutCommunityThreadsInput = {
   communityComments?: Prisma.CommunityCommentUpdateManyWithoutUserNestedInput
   gamificationProfile?: Prisma.GamificationProfileUpdateOneWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  rating?: Prisma.UserRatingUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCommunityThreadsInput = {
@@ -975,6 +1007,7 @@ export type UserUncheckedUpdateWithoutCommunityThreadsInput = {
   communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutUserNestedInput
   gamificationProfile?: Prisma.GamificationProfileUncheckedUpdateOneWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  rating?: Prisma.UserRatingUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCommunityCommentsInput = {
@@ -997,6 +1030,7 @@ export type UserCreateWithoutCommunityCommentsInput = {
   communityThreads?: Prisma.CommunityThreadCreateNestedManyWithoutUserInput
   gamificationProfile?: Prisma.GamificationProfileCreateNestedOneWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  rating?: Prisma.UserRatingCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCommunityCommentsInput = {
@@ -1019,6 +1053,7 @@ export type UserUncheckedCreateWithoutCommunityCommentsInput = {
   communityThreads?: Prisma.CommunityThreadUncheckedCreateNestedManyWithoutUserInput
   gamificationProfile?: Prisma.GamificationProfileUncheckedCreateNestedOneWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  rating?: Prisma.UserRatingUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCommunityCommentsInput = {
@@ -1057,6 +1092,7 @@ export type UserUpdateWithoutCommunityCommentsInput = {
   communityThreads?: Prisma.CommunityThreadUpdateManyWithoutUserNestedInput
   gamificationProfile?: Prisma.GamificationProfileUpdateOneWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  rating?: Prisma.UserRatingUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCommunityCommentsInput = {
@@ -1079,6 +1115,7 @@ export type UserUncheckedUpdateWithoutCommunityCommentsInput = {
   communityThreads?: Prisma.CommunityThreadUncheckedUpdateManyWithoutUserNestedInput
   gamificationProfile?: Prisma.GamificationProfileUncheckedUpdateOneWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  rating?: Prisma.UserRatingUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutGamificationProfileInput = {
@@ -1101,6 +1138,7 @@ export type UserCreateWithoutGamificationProfileInput = {
   communityThreads?: Prisma.CommunityThreadCreateNestedManyWithoutUserInput
   communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  rating?: Prisma.UserRatingCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutGamificationProfileInput = {
@@ -1123,6 +1161,7 @@ export type UserUncheckedCreateWithoutGamificationProfileInput = {
   communityThreads?: Prisma.CommunityThreadUncheckedCreateNestedManyWithoutUserInput
   communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  rating?: Prisma.UserRatingUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutGamificationProfileInput = {
@@ -1161,6 +1200,7 @@ export type UserUpdateWithoutGamificationProfileInput = {
   communityThreads?: Prisma.CommunityThreadUpdateManyWithoutUserNestedInput
   communityComments?: Prisma.CommunityCommentUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  rating?: Prisma.UserRatingUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGamificationProfileInput = {
@@ -1183,6 +1223,7 @@ export type UserUncheckedUpdateWithoutGamificationProfileInput = {
   communityThreads?: Prisma.CommunityThreadUncheckedUpdateManyWithoutUserNestedInput
   communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  rating?: Prisma.UserRatingUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutContentViewsInput = {
@@ -1205,6 +1246,7 @@ export type UserCreateWithoutContentViewsInput = {
   communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutUserInput
   gamificationProfile?: Prisma.GamificationProfileCreateNestedOneWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  rating?: Prisma.UserRatingCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutContentViewsInput = {
@@ -1227,6 +1269,7 @@ export type UserUncheckedCreateWithoutContentViewsInput = {
   communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutUserInput
   gamificationProfile?: Prisma.GamificationProfileUncheckedCreateNestedOneWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  rating?: Prisma.UserRatingUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutContentViewsInput = {
@@ -1265,6 +1308,7 @@ export type UserUpdateWithoutContentViewsInput = {
   communityComments?: Prisma.CommunityCommentUpdateManyWithoutUserNestedInput
   gamificationProfile?: Prisma.GamificationProfileUpdateOneWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  rating?: Prisma.UserRatingUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutContentViewsInput = {
@@ -1287,6 +1331,7 @@ export type UserUncheckedUpdateWithoutContentViewsInput = {
   communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutUserNestedInput
   gamificationProfile?: Prisma.GamificationProfileUncheckedUpdateOneWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  rating?: Prisma.UserRatingUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutProductClicksInput = {
@@ -1309,6 +1354,7 @@ export type UserCreateWithoutProductClicksInput = {
   communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutUserInput
   gamificationProfile?: Prisma.GamificationProfileCreateNestedOneWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  rating?: Prisma.UserRatingCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutProductClicksInput = {
@@ -1331,6 +1377,7 @@ export type UserUncheckedCreateWithoutProductClicksInput = {
   communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutUserInput
   gamificationProfile?: Prisma.GamificationProfileUncheckedCreateNestedOneWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  rating?: Prisma.UserRatingUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutProductClicksInput = {
@@ -1369,6 +1416,7 @@ export type UserUpdateWithoutProductClicksInput = {
   communityComments?: Prisma.CommunityCommentUpdateManyWithoutUserNestedInput
   gamificationProfile?: Prisma.GamificationProfileUpdateOneWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  rating?: Prisma.UserRatingUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProductClicksInput = {
@@ -1387,6 +1435,115 @@ export type UserUncheckedUpdateWithoutProductClicksInput = {
   children?: Prisma.ChildUncheckedUpdateManyWithoutUserNestedInput
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   contentViews?: Prisma.ContentViewUncheckedUpdateManyWithoutUserNestedInput
+  communityThreads?: Prisma.CommunityThreadUncheckedUpdateManyWithoutUserNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutUserNestedInput
+  gamificationProfile?: Prisma.GamificationProfileUncheckedUpdateOneWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  rating?: Prisma.UserRatingUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutRatingInput = {
+  id?: string
+  supabaseId?: string | null
+  email: string
+  fullName: string
+  passwordHash?: string | null
+  avatarUrl?: string | null
+  phone?: string | null
+  role?: $Enums.UserRole
+  isActive?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  children?: Prisma.ChildCreateNestedManyWithoutUserInput
+  bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
+  contentViews?: Prisma.ContentViewCreateNestedManyWithoutUserInput
+  productClicks?: Prisma.ProductClickCreateNestedManyWithoutUserInput
+  communityThreads?: Prisma.CommunityThreadCreateNestedManyWithoutUserInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutUserInput
+  gamificationProfile?: Prisma.GamificationProfileCreateNestedOneWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutRatingInput = {
+  id?: string
+  supabaseId?: string | null
+  email: string
+  fullName: string
+  passwordHash?: string | null
+  avatarUrl?: string | null
+  phone?: string | null
+  role?: $Enums.UserRole
+  isActive?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  children?: Prisma.ChildUncheckedCreateNestedManyWithoutUserInput
+  bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
+  contentViews?: Prisma.ContentViewUncheckedCreateNestedManyWithoutUserInput
+  productClicks?: Prisma.ProductClickUncheckedCreateNestedManyWithoutUserInput
+  communityThreads?: Prisma.CommunityThreadUncheckedCreateNestedManyWithoutUserInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutUserInput
+  gamificationProfile?: Prisma.GamificationProfileUncheckedCreateNestedOneWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutRatingInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRatingInput, Prisma.UserUncheckedCreateWithoutRatingInput>
+}
+
+export type UserUpsertWithoutRatingInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRatingInput, Prisma.UserUncheckedUpdateWithoutRatingInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRatingInput, Prisma.UserUncheckedCreateWithoutRatingInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRatingInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRatingInput, Prisma.UserUncheckedUpdateWithoutRatingInput>
+}
+
+export type UserUpdateWithoutRatingInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  supabaseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  children?: Prisma.ChildUpdateManyWithoutUserNestedInput
+  bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
+  contentViews?: Prisma.ContentViewUpdateManyWithoutUserNestedInput
+  productClicks?: Prisma.ProductClickUpdateManyWithoutUserNestedInput
+  communityThreads?: Prisma.CommunityThreadUpdateManyWithoutUserNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutUserNestedInput
+  gamificationProfile?: Prisma.GamificationProfileUpdateOneWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRatingInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  supabaseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  children?: Prisma.ChildUncheckedUpdateManyWithoutUserNestedInput
+  bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
+  contentViews?: Prisma.ContentViewUncheckedUpdateManyWithoutUserNestedInput
+  productClicks?: Prisma.ProductClickUncheckedUpdateManyWithoutUserNestedInput
   communityThreads?: Prisma.CommunityThreadUncheckedUpdateManyWithoutUserNestedInput
   communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutUserNestedInput
   gamificationProfile?: Prisma.GamificationProfileUncheckedUpdateOneWithoutUserNestedInput
@@ -1413,6 +1570,7 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   communityThreads?: Prisma.CommunityThreadCreateNestedManyWithoutUserInput
   communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutUserInput
   gamificationProfile?: Prisma.GamificationProfileCreateNestedOneWithoutUserInput
+  rating?: Prisma.UserRatingCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
@@ -1435,6 +1593,7 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   communityThreads?: Prisma.CommunityThreadUncheckedCreateNestedManyWithoutUserInput
   communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutUserInput
   gamificationProfile?: Prisma.GamificationProfileUncheckedCreateNestedOneWithoutUserInput
+  rating?: Prisma.UserRatingUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetTokensInput = {
@@ -1473,6 +1632,7 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   communityThreads?: Prisma.CommunityThreadUpdateManyWithoutUserNestedInput
   communityComments?: Prisma.CommunityCommentUpdateManyWithoutUserNestedInput
   gamificationProfile?: Prisma.GamificationProfileUpdateOneWithoutUserNestedInput
+  rating?: Prisma.UserRatingUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
@@ -1495,6 +1655,7 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   communityThreads?: Prisma.CommunityThreadUncheckedUpdateManyWithoutUserNestedInput
   communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutUserNestedInput
   gamificationProfile?: Prisma.GamificationProfileUncheckedUpdateOneWithoutUserNestedInput
+  rating?: Prisma.UserRatingUncheckedUpdateOneWithoutUserNestedInput
 }
 
 
@@ -1603,6 +1764,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   communityComments?: boolean | Prisma.User$communityCommentsArgs<ExtArgs>
   gamificationProfile?: boolean | Prisma.User$gamificationProfileArgs<ExtArgs>
   passwordResetTokens?: boolean | Prisma.User$passwordResetTokensArgs<ExtArgs>
+  rating?: boolean | Prisma.User$ratingArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1661,6 +1823,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   communityComments?: boolean | Prisma.User$communityCommentsArgs<ExtArgs>
   gamificationProfile?: boolean | Prisma.User$gamificationProfileArgs<ExtArgs>
   passwordResetTokens?: boolean | Prisma.User$passwordResetTokensArgs<ExtArgs>
+  rating?: boolean | Prisma.User$ratingArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1677,6 +1840,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     communityComments: Prisma.$CommunityCommentPayload<ExtArgs>[]
     gamificationProfile: Prisma.$GamificationProfilePayload<ExtArgs> | null
     passwordResetTokens: Prisma.$PasswordResetTokenPayload<ExtArgs>[]
+    rating: Prisma.$UserRatingPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2093,6 +2257,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   communityComments<T extends Prisma.User$communityCommentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$communityCommentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommunityCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   gamificationProfile<T extends Prisma.User$gamificationProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$gamificationProfileArgs<ExtArgs>>): Prisma.Prisma__GamificationProfileClient<runtime.Types.Result.GetResult<Prisma.$GamificationProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   passwordResetTokens<T extends Prisma.User$passwordResetTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$passwordResetTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PasswordResetTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  rating<T extends Prisma.User$ratingArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ratingArgs<ExtArgs>>): Prisma.Prisma__UserRatingClient<runtime.Types.Result.GetResult<Prisma.$UserRatingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2711,6 +2876,25 @@ export type User$passwordResetTokensArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.PasswordResetTokenScalarFieldEnum | Prisma.PasswordResetTokenScalarFieldEnum[]
+}
+
+/**
+ * User.rating
+ */
+export type User$ratingArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserRating
+   */
+  select?: Prisma.UserRatingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserRating
+   */
+  omit?: Prisma.UserRatingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserRatingInclude<ExtArgs> | null
+  where?: Prisma.UserRatingWhereInput
 }
 
 /**

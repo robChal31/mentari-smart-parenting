@@ -422,6 +422,7 @@ export const ModelName = {
   UserBadge: 'UserBadge',
   ContentView: 'ContentView',
   ProductClick: 'ProductClick',
+  UserRating: 'UserRating',
   PasswordResetToken: 'PasswordResetToken'
 } as const
 
@@ -438,7 +439,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "child" | "milestone" | "childMilestone" | "ageGroup" | "content" | "category" | "author" | "tag" | "contentCategory" | "contentAgeGroup" | "contentTag" | "product" | "productAgeGroup" | "contentProduct" | "learningPath" | "learningPathItem" | "bookmark" | "communityThread" | "communityComment" | "gamificationProfile" | "badge" | "userBadge" | "contentView" | "productClick" | "passwordResetToken"
+    modelProps: "user" | "child" | "milestone" | "childMilestone" | "ageGroup" | "content" | "category" | "author" | "tag" | "contentCategory" | "contentAgeGroup" | "contentTag" | "product" | "productAgeGroup" | "contentProduct" | "learningPath" | "learningPathItem" | "bookmark" | "communityThread" | "communityComment" | "gamificationProfile" | "badge" | "userBadge" | "contentView" | "productClick" | "userRating" | "passwordResetToken"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2292,6 +2293,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    UserRating: {
+      payload: Prisma.$UserRatingPayload<ExtArgs>
+      fields: Prisma.UserRatingFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.UserRatingFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserRatingPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.UserRatingFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserRatingPayload>
+        }
+        findFirst: {
+          args: Prisma.UserRatingFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserRatingPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.UserRatingFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserRatingPayload>
+        }
+        findMany: {
+          args: Prisma.UserRatingFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserRatingPayload>[]
+        }
+        create: {
+          args: Prisma.UserRatingCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserRatingPayload>
+        }
+        createMany: {
+          args: Prisma.UserRatingCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.UserRatingCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserRatingPayload>[]
+        }
+        delete: {
+          args: Prisma.UserRatingDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserRatingPayload>
+        }
+        update: {
+          args: Prisma.UserRatingUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserRatingPayload>
+        }
+        deleteMany: {
+          args: Prisma.UserRatingDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.UserRatingUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.UserRatingUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserRatingPayload>[]
+        }
+        upsert: {
+          args: Prisma.UserRatingUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserRatingPayload>
+        }
+        aggregate: {
+          args: Prisma.UserRatingAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateUserRating>
+        }
+        groupBy: {
+          args: Prisma.UserRatingGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserRatingGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.UserRatingCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserRatingCountAggregateOutputType> | number
+        }
+      }
+    }
     PasswordResetToken: {
       payload: Prisma.$PasswordResetTokenPayload<ExtArgs>
       fields: Prisma.PasswordResetTokenFieldRefs
@@ -2752,6 +2827,18 @@ export const ProductClickScalarFieldEnum = {
 export type ProductClickScalarFieldEnum = (typeof ProductClickScalarFieldEnum)[keyof typeof ProductClickScalarFieldEnum]
 
 
+export const UserRatingScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  usefulness: 'usefulness',
+  satisfaction: 'satisfaction',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserRatingScalarFieldEnum = (typeof UserRatingScalarFieldEnum)[keyof typeof UserRatingScalarFieldEnum]
+
+
 export const PasswordResetTokenScalarFieldEnum = {
   id: 'id',
   tokenHash: 'tokenHash',
@@ -3189,6 +3276,7 @@ export type GlobalOmitConfig = {
   userBadge?: Prisma.UserBadgeOmit
   contentView?: Prisma.ContentViewOmit
   productClick?: Prisma.ProductClickOmit
+  userRating?: Prisma.UserRatingOmit
   passwordResetToken?: Prisma.PasswordResetTokenOmit
 }
 
