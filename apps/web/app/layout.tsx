@@ -3,7 +3,7 @@ import { AuthProvider } from "@/components/auth-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { I18nProvider } from "@/components/i18n-provider";
-import { RatingPopup } from "@/components/rating-popup";
+import { RatingPopupProvider } from "@/components/rating-popup";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import "./globals.css";
 
@@ -48,12 +48,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </a>
         <I18nProvider locale={locale} dict={dict}>
           <AuthProvider>
-            <SiteHeader />
-            <main id="konten-utama" className="flex-1">{children}</main>
-            <SiteFooter />
             {/* Pop-up rating pengalaman — hanya untuk user peran USER yang
-                login; aturan muncul/hilang ada di komponennya. */}
-            <RatingPopup />
+                login; aturan muncul/hilang ada di komponennya. Provider
+                membungkus semua karena footer punya tombol pemicunya. */}
+            <RatingPopupProvider>
+              <SiteHeader />
+              <main id="konten-utama" className="flex-1">{children}</main>
+              <SiteFooter />
+            </RatingPopupProvider>
           </AuthProvider>
         </I18nProvider>
       </body>

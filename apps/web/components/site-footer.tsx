@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Sun } from "lucide-react";
 import { NewsletterForm } from "./newsletter-form";
+import { RatingTrigger } from "./rating-popup";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import Image from "next/image";
 
@@ -64,6 +65,9 @@ export async function SiteFooter() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-center sm:px-6">
           <p>© {new Date().getFullYear()} Mentari Smart Parent · Mentari Group. {dict.footer.rights}</p>
+          {/* Tombol rating kecil — hanya tampil untuk user yang belum mengisi
+              rating. Ditaruh di baris copyright supaya ada tapi tidak mengganggu. */}
+          <RatingTrigger />
         </div>
       </div>
     </footer>
