@@ -805,6 +805,7 @@ const id = {
     thanksBody: "Rating Anda membantu kami menjadi lebih baik.",
     closeAria: "Tutup pop-up rating",
     starAria: "Beri rating {n} dari 5",
+    trigger: "Beri Rating",
   },
 };
 

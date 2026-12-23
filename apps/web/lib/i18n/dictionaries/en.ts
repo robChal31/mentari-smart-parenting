@@ -804,6 +804,7 @@ const en: Dictionary = {
     thanksBody: "Your rating helps us get better.",
     closeAria: "Close rating pop-up",
     starAria: "Rate {n} out of 5",
+    trigger: "Rate Us",
   },
 };
 
